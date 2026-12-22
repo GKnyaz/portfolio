@@ -6,7 +6,7 @@
 <title>Gleb Chernenko — AI Motion Designer</title>
 <meta name="description" content="Gleb Chernenko — AI Motion Designer & AI Video Creator. High-conversion ad creatives at the intersection of classic motion design and generative AI.">
 <meta property="og:title" content="Gleb Chernenko — AI Motion Designer">
-<meta property="og:description" content="High-conversion video creatives. Motion design × generative AI. 185 works: AI video, motion design, performance ads.">
+<meta property="og:description" content="High-conversion video creatives. Motion design × generative AI. Curated portfolio: AI video, motion design, performance ads.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chernenko.xyz">
 <meta property="og:site_name" content="Gleb Chernenko">
@@ -119,11 +119,40 @@ body.has-cursor,body.has-cursor a,body.has-cursor button{cursor:none}
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 main,footer{position:relative;z-index:3}
 
-/* ═══ CURSOR ═══ */
-#cursor{position:fixed;width:9px;height:9px;background:var(--a2);border-radius:50%;pointer-events:none;z-index:1000000;transition:transform .15s;}
-#cursor-ring{position:fixed;width:38px;height:38px;border:1px solid rgba(0,245,200,.5);border-radius:50%;pointer-events:none;z-index:999999;transition:transform .4s cubic-bezier(.23,1,.32,1),opacity .3s;opacity:.5}
+/* ═══ CURSOR: 02 · 3D GLASS PRISM ═══ */
+#cursor-prism{position:fixed;top:0;left:0;pointer-events:none;z-index:1000000;display:flex;align-items:center;gap:6px;transform:translate3d(-100px,-100px,0);transition:opacity .18s;will-change:transform}
+#cursor-prism svg{width:28px;height:32px;filter:drop-shadow(0 0 8px rgba(0,245,200,.35));transition:transform .18s cubic-bezier(.23,1,.32,1)}
+#cursor-prism.is-hot svg{transform:scale(1.18) rotate(-6deg);filter:drop-shadow(0 0 12px rgba(0,245,200,.6))}
+#cursor-prism .cp-pill{opacity:0;transform:translateX(-6px) scale(.9);padding:3px 9px;border-radius:999px;background:#00f5c8;color:#060608;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.08em;box-shadow:0 4px 16px rgba(0,245,200,.35);transition:opacity .18s,transform .18s}
+#cursor-prism.is-video .cp-pill{opacity:1;transform:translateX(0) scale(1)}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:2.7rem}
+.hero-actions .hero-cta{margin-top:0}
+.hero-cv{display:inline-flex;align-items:center;gap:.7rem;padding:1.05rem 1.85rem;border-radius:999px;cursor:pointer;
+  font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;
+  color:#f0eeff;border:0;
+  background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(162,89,255,.12));
+  backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.14),0 12px 30px rgba(0,0,0,.45);
+  transition:transform .4s cubic-bezier(.23,1,.32,1),box-shadow .4s,color .3s}
+.hero-cv:hover{transform:translateY(-3px);color:#00f5c8;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 0 0 1px rgba(0,245,200,.45),0 0 36px rgba(0,245,200,.24),0 16px 38px rgba(0,0,0,.5)}
+.pdf-ico{width:17px;height:17px;flex-shrink:0;display:inline-block}
+.cv-card{max-width:920px!important;width:94vw!important;padding:2rem 2rem 1.6rem!important}
+.cv-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.1rem;padding-right:2.6rem}
+.cv-actions{display:flex;flex-wrap:wrap;gap:.65rem}
+.cv-dl{display:inline-flex;align-items:center;gap:.55rem;padding:.72rem 1.3rem;border-radius:999px;text-decoration:none;
+  font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:#060608;background:#00f5c8;box-shadow:0 0 24px rgba(0,245,200,.32);transition:transform .25s,box-shadow .25s}
+.cv-dl:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(0,245,200,.5)}
+.cv-tab{display:inline-flex;align-items:center;gap:.45rem;padding:.72rem 1.1rem;border-radius:999px;text-decoration:none;
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:#f0eeff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);transition:.2s}
+.cv-tab:hover{border-color:#00f5c8;color:#00f5c8}
+.cv-frame-wrap{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#090a0f;height:68vh;min-height:420px}
+.cv-frame-wrap iframe{width:100%;height:100%;border:0;display:block}
+body.has-cursor, body.has-cursor *:not(input):not(textarea):not(iframe){cursor:none!important}
 body.has-cursor input, body.has-cursor textarea{cursor:text!important}
-@media(hover:none){#cursor,#cursor-ring{display:none}}
+@media(hover:none){#cursor-prism{display:none}}
 
 /* ═══ VOLUMETRIC GLASS ═══ */
 .glass{
@@ -936,6 +965,62 @@ footer a:hover{color:var(--a2)}
   .calc-grid-services,.calc-chips-grid{grid-template-columns:1fr}
   .calc-estimate-box{flex-direction:column;text-align:center;gap:.6rem}
 }
+
+/* ═══ SHOWREEL 2027 THEATER ═══ */
+#showreel{padding:5.5rem 6vw 3.5rem;max-width:1360px;margin:0 auto}
+.reel-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.6rem}
+.reel-title{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(1.9rem,3.6vw,3.1rem);line-height:1.02;letter-spacing:-.02em;margin:0}
+.reel-meta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.reel-spec{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;color:#8f9bb3;text-transform:uppercase}
+.reel-drive{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#00f5c8;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid rgba(0,245,200,.28);background:rgba(0,245,200,.06);transition:.2s}
+.reel-drive:hover{background:rgba(0,245,200,.14);border-color:#00f5c8}
+.reel-theater{position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#07080d;border:1px solid rgba(0,245,200,.24);box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 60px rgba(0,245,200,.08)}
+.reel-theater video{width:100%;height:100%;object-fit:cover;display:block;background:#060608}
+.reel-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:radial-gradient(circle at center,rgba(6,6,8,.28),rgba(6,6,8,.68));cursor:pointer;transition:opacity .28s,visibility .28s;z-index:4}
+.reel-overlay.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.reel-play-btn{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(0,245,200,.95),rgba(0,200,164,.85));color:#060608;box-shadow:0 0 42px rgba(0,245,200,.5),inset 0 2px 0 rgba(255,255,255,.5);transition:transform .28s cubic-bezier(.23,1,.32,1),box-shadow .28s}
+.reel-overlay:hover .reel-play-btn{transform:scale(1.08);box-shadow:0 0 64px rgba(0,245,200,.7)}
+.reel-play-btn svg{width:28px;height:28px;margin-left:4px}
+.reel-play-cap{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.2em;color:#f0eeff;text-transform:uppercase;background:rgba(6,6,8,.65);padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14)}
+.reel-chapters{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
+.reel-ch{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(12,13,19,.75);color:#cbd5e1;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em;cursor:pointer;transition:.2s}
+.reel-ch:hover{border-color:rgba(0,245,200,.5);color:#00f5c8;transform:translateY(-1px)}
+.reel-ch.active{border-color:#00f5c8;background:rgba(0,245,200,.14);color:#00f5c8;box-shadow:0 0 20px rgba(0,245,200,.16)}
+.reel-ch span{color:#6e7891;font-size:10px}
+.reel-ch.active span{color:#00f5c8}
+
+
+.reel-wm{position:absolute;top:14px;right:18px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;color:rgba(240,238,255,.26);pointer-events:none;user-select:none;z-index:3}
+
+.works-more-wrap{display:flex;justify-content:center;margin-top:2rem}
+.works-more-btn{display:inline-flex;align-items:center;gap:.65rem;padding:.95rem 2rem;border-radius:999px;border:1px solid rgba(0,245,200,.35);background:rgba(0,245,200,.08);color:#00f5c8;font-family:'Space Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.25s}
+.works-more-btn:hover{background:rgba(0,245,200,.16);border-color:#00f5c8;transform:translateY(-2px);box-shadow:0 0 28px rgba(0,245,200,.25)}
+
+/* ═══ UNIFORM 2-ROW HORIZONTAL GALLERY + SOLID CALC BAR + BORDER ARROWS ═══ */
+.works-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:2.4rem}
+#ai-folder-0.accordion.open,#ai-folder-0 .accordion-body{overflow:visible!important}
+#ai-folder-0.glass::before{z-index:1!important}
+#ai-folder-0 .carousel-wrap{padding:26px 18px 16px!important}
+.works-calc-bar{position:absolute!important;top:-22px;left:50%;transform:translateX(-50%);z-index:30!important;display:inline-flex;align-items:center;gap:.85rem;padding:.46rem .52rem .46rem 1.15rem;border-radius:999px;background:#0c0d13;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 28px rgba(0,0,0,.78);white-space:nowrap}
+.works-calc-txt{font-family:'Space Mono',monospace;font-size:11px;color:#cbd5e1;letter-spacing:.04em}
+.works-calc-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1.05rem;border-radius:999px;border:0;background:linear-gradient(135deg,#ff3c5a,#a259ff);color:#fff;font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 0 20px rgba(255,60,90,.34);transition:transform .2s,box-shadow .2s}
+.works-calc-btn:hover{transform:translateY(-1px);box-shadow:0 0 28px rgba(255,60,90,.55)}
+.works-track-shell{position:relative;padding:0}
+.works-h-track{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,max-content);grid-auto-columns:182px;gap:12px;overflow-x:auto;scroll-behavior:smooth;padding:0;scrollbar-width:none;-ms-overflow-style:none}
+.works-h-track::-webkit-scrollbar{display:none}
+.works-h-track .video-card{width:100%;margin:0!important}
+.works-h-track .vc-thumb{padding-bottom:177%!important}
+.works-nav-btn{position:absolute!important;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(0,245,200,.45);background:#0c0d13;color:#00f5c8;display:flex;align-items:center;justify-content:center;z-index:30!important;box-shadow:0 8px 28px rgba(0,0,0,.8),0 0 22px rgba(0,245,200,.22);transition:transform .2s,background .2s,border-color .2s}
+.works-nav-btn:hover{background:#122526;border-color:#00f5c8;transform:translateY(-50%) scale(1.08)}
+.works-nav-btn.prev{left:-23px}
+.works-nav-btn.next{right:-23px}
+@media(max-width:768px){
+  #ai-folder-0 .carousel-wrap{padding:26px 12px 14px!important}
+  .works-h-track{grid-auto-columns:148px;gap:10px}
+  .works-calc-txt{display:none}
+  .works-nav-btn.prev{left:-12px}
+  .works-nav-btn.next{right:-12px}
+}
 </style>
 </head>
 <body>
@@ -958,13 +1043,20 @@ footer a:hover{color:var(--a2)}
 <div id="bgtint"></div>
 <div id="grain"></div>
 
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
+<div id="cursor-prism" aria-hidden="true">
+  <svg viewBox="0 0 36 42" fill="none">
+    <polygon points="4,3 28,31 15,25" fill="rgba(162,89,255,0.42)" stroke="#a259ff" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="4,3 15,25 4,34" fill="rgba(0,245,200,0.48)" stroke="#00f5c8" stroke-width="1.6" stroke-linejoin="round"/>
+    <line x1="4" y1="3" x2="15" y2="25" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+  </svg>
+  <span class="cp-pill" id="cursor-pill">PLAY</span>
+</div>
 
 <nav id="nav">
   <a class="nav-logo" href="#hero">GLEB<span>.</span></a>
   <div class="nav-right">
     <div class="nav-links">
+      <a href="#showreel" data-i18n="nav.reel">Showreel</a>
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#ai-works" data-i18n="nav.works">Works</a>
       <a href="#skills" data-i18n="nav.skills">Skills</a>
@@ -1000,9 +1092,15 @@ footer a:hover{color:var(--a2)}
       <span class="hero-badge b2" data-i18n="hero.badge2">3+ years of experience</span>
       <span class="hero-badge b3">AI-POWERED PRODUCTION STACK</span>
     </div>
-    <a href="#ai-folder-0" class="hero-cta">
-      <span data-i18n="hero.cta">View works</span><span class="arw">↓</span>
-    </a>
+    <div class="hero-actions">
+      <a href="#showreel" id="hero-reel-btn" class="hero-cta">
+        <span data-i18n="hero.reel">▶ Showreel 2027</span>
+      </a>
+      <a href="#ai-folder-0" class="hero-cv" style="text-decoration:none">
+        <span data-i18n="hero.cta">View works</span><span class="arw">↓</span>
+      </a>
+      <button type="button" id="hero-cv-btn" class="hero-cv" aria-haspopup="dialog" aria-controls="cv-modal"><svg class="pdf-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z" stroke="#00f5c8" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v5h5" stroke="#a259ff" stroke-width="1.6" stroke-linejoin="round"/><rect x="7.5" y="12.5" width="9" height="5" rx="1.2" fill="rgba(0,245,200,0.16)" stroke="#00f5c8" stroke-width="1.1"/><path d="M9.3 15.8v-1.8h.8a.6.6 0 0 1 0 1.2h-.8m2.6.6v-1.8h.6c.5 0 .8.3.8.9s-.3.9-.8.9h-.6Zm2.5 0v-1.8h1.1m-1.1.9h.8" stroke="#f0eeff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="hero.cv">CV</span></button>
+    </div>
   </div>
   <div class="hero-avatar" aria-hidden="true">
     <video class="hero-avatar-video" autoplay muted loop playsinline preload="auto">
@@ -1016,6 +1114,38 @@ footer a:hover{color:var(--a2)}
 <div class="marquee-wrap">
   <div class="marquee-track" id="marquee"></div>
 </div>
+
+
+
+<!-- SHOWREEL 2027 THEATER -->
+<section id="showreel">
+  <p class="section-label reveal" data-i18n="reel.label">— Featured Reel</p>
+  <div class="reel-head reveal">
+    <h2 class="reel-title"><span class="fill-a2">SHOWREEL</span> <span class="irid">2027</span></h2>
+  </div>
+  <div class="reel-theater reveal">
+    <video id="showreel-video" src="showreel-2027.mp4" poster="showreel-poster.jpg" controls controlsList="nodownload noremoteplayback" disablePictureInPicture oncontextmenu="return false" playsinline preload="metadata"></video>
+    <div class="reel-wm" aria-hidden="true">CHERNENKO.XYZ</div>
+    <div class="reel-overlay" id="reel-play-overlay">
+      <div class="reel-play-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+      </div>
+      <div class="reel-play-cap" data-i18n="reel.play">WATCH SHOWREEL 2027 · 1080P</div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="ai-works">
+  <div class="works-header reveal">
+    <div>
+      <p class="section-label" style="margin-bottom:.5rem" data-i18n="works.label">— Portfolio</p>
+      <h2 class="works-title"><span class="fill-a2" data-i18n="works.t1">MY</span> <span class="irid" data-i18n="works.t2">Works</span></h2>
+    </div>
+    <button type="button" id="works-toggle-top" class="works-more-btn" style="padding:.74rem 1.35rem;font-size:11px"></button>
+  </div>
+  <div id="accordions"></div>
+</section>
 
 <!-- ABOUT -->
 <section id="about">
@@ -1058,15 +1188,6 @@ footer a:hover{color:var(--a2)}
   </div>
 </section>
 
-<!-- WORKS -->
-<section id="ai-works">
-  <div class="works-header reveal">
-    <h2 class="works-title"><span class="fill-a2" data-i18n="works.t1">MY</span> <span class="irid" data-i18n="works.t2">Works</span></h2>
-    <p class="section-label" style="margin-bottom:0" data-i18n="works.label">— Portfolio</p>
-  </div>
-  <div id="accordions"></div>
-</section>
-
 <!-- SKILLS -->
 <section id="skills">
   <p class="section-label reveal" data-i18n="skills.label">— What I do</p>
@@ -1086,7 +1207,7 @@ footer a:hover{color:var(--a2)}
     <a href="mailto:glebchernenko94@gmail.com" class="contact-link">Email</a>
     <a href="https://t.me/gknyaz" class="contact-link" target="_blank" rel="noopener">Telegram</a>
     <a href="https://linkedin.com/in/gknyaz" class="contact-link" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://goo.su/Ho71jP" class="contact-link" target="_blank" rel="noopener" data-i18n="contact.drive">Portfolio Drive</a>
+    <a href="cv-en.pdf" id="contact-cv-btn" class="contact-link" style="display:inline-flex;align-items:center;gap:.55rem" aria-haspopup="dialog" aria-controls="cv-modal"><svg class="pdf-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z" stroke="#00f5c8" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v5h5" stroke="#a259ff" stroke-width="1.6" stroke-linejoin="round"/><rect x="7.5" y="12.5" width="9" height="5" rx="1.2" fill="rgba(0,245,200,0.16)" stroke="#00f5c8" stroke-width="1.1"/><path d="M9.3 15.8v-1.8h.8a.6.6 0 0 1 0 1.2h-.8m2.6.6v-1.8h.6c.5 0 .8.3.8.9s-.3.9-.8.9h-.6Zm2.5 0v-1.8h1.1m-1.1.9h.8" stroke="#f0eeff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="contact.cv">CV</span></a>
   </div>
 
   <!-- PRIMARY CTA — opens interactive cost calculator & project brief modal -->
@@ -1105,6 +1226,25 @@ footer a:hover{color:var(--a2)}
   <span>Motion · AI · Visual</span>
   <a href="https://t.me/gknyaz" target="_blank" rel="noopener">@gknyaz</a>
 </footer>
+
+<!-- ═══ CV PDF VIEWER MODAL ═══ -->
+<div id="cv-modal" class="calc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+  <div class="calc-card cv-card">
+    <button type="button" class="calc-close" id="cv-close-btn" aria-label="Close modal">×</button>
+    <div class="cv-head">
+      <div>
+        <span class="calc-badge" data-i18n="cv.badge">RESUME · DOCUMENT</span>
+        <h3 id="cv-modal-title" class="calc-title irid" style="margin-bottom:0" data-i18n="cv.title">CURRICULUM VITAE</h3>
+      </div>
+      <div class="cv-actions">
+        <a id="cv-download-btn" href="cv-en.pdf" download="Gleb_Chernenko_CV.pdf" class="cv-dl">↓ <span data-i18n="cv.download">Download</span></a>
+      </div>
+    </div>
+    <div class="cv-frame-wrap">
+      <iframe id="cv-frame" title="Gleb Chernenko CV"></iframe>
+    </div>
+  </div>
+</div>
 
 <!-- ═══ PROJECT CALCULATOR & BRIEF MODAL ═══ -->
 <div id="calc-modal" class="calc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="calc-modal-title">
@@ -1253,200 +1393,133 @@ footer a:hover{color:var(--a2)}
 // ══ PORTFOLIO DATA — swap video IDs here (see README) ══
 const SECTION_DATA = [
   {
-  title: '01 · SHOWREEL & BEST WORKS',
-  tag:   'Showreel',
-  videos: [
-    {id:'14LiQ4lWudS3ZY019yLZRWuSPn9pKurDP', pb:'56%'},
-    {id:'18dUCj3AQgE6bDFo2hJCmx1h6WxbxnHTt', pb:'177%'},
-    {id:'1E5vdV_EJEysuaEo9Xx91kihG1o6To8_c',  pb:'177%'},
-    {id:'1MLftfVUF5H1oKQbFvPmyYB0G0wN07aVT',  pb:'56%'},
-    {id:'1YXcBbBg1oshoW_RmFFs6V_teNCGoDTmn',  pb:'177%'},
-    {id:'1VhZRISG4KQ7QdfN9Un7YFxrgieF45sFg',  pb:'100%'},
-    {id:'1dIpV9sShLWSvtrk62nHMlswoqbTP7dKF',  pb:'177%'},
-    {id:'1smhqB4RSaHt_iNT179sYfv415lq-mjyx',  pb:'177%'},
-    {id:'1xvgX3UF4yik59F7k5BZjAT7RpT7h3N_Q',  pb:'177%'},
-    {id:'1xBfPtTaUIylmjS06VbNYCWeFtBfywusR',  pb:'177%'},
-    {id:'1TAR-99Sb11ZwUe1UyjTElWGytbIwIxU_',  pb:'177%'},
-    {id:'1q38POwvwcJ6D42fMHBC-1OhnakDTc1Lf',  pb:'56%'},
-    {id:'1EO9yhkHfJPSWPuEP-CCHLMoQepPtNWkX',  pb:'177%'},
-    {id:'1UvgwDkeAsi2xw2ADPzFvEgGltoWg68vN',  pb:'177%'},
-    {id:'1huLGCsnUKYw-eZpZXMjnCCpZXZV35bOi',  pb:'56%'},
-    {id:'1oe2x6GeZbqs1mvo-LDh4-t2os0cKcp72',  pb:'56%'},
-    {id:'1gvP3qOEYD25FG43lFPdFpKodJNjDolgz',  pb:'56%'},
-    {id:'1ac79eY1wziJcWL9JtayLDMWq5q8DiJ-a',  pb:'177%'},
-    {id:'1gbSuLzz6lLaElX2-uJ4auNcCYhd2Ep5Q',  pb:'177%'},
-    {id:'1vFcN5ExhleGSN_a2fqMovjdEW6bY-0BB',  pb:'177%'},
-  ]
-},
-  {
-    title: '02 · AI GENERATIVE & MOTION VIDEO',
-    tag:   'AI Video · Generative · Motion Graphics',
+    title: 'SELECTED WORKS',
+    tag:   'AI Video · Motion Design · Performance Ads',
     videos: [
-      { id: '1Up9mYxI0zBZsq1qat6L_mqF5SHpNui7E', pb: '177.78%' },
-  { id: '15lXa0d0HQ9CSaDL1LdfN9M1NV16_tczQ', pb: '177.78%' },
-  { id: '1t1andWY46cemmo92lERg3uMjAN4YAK_W', pb: '177.78%' },
-  { id: '1G4KfRBxER73bR_2x9hegHr46N3ghvA5q', pb: '56%' },
-  { id: '1vFzA9_mlW-e0fojzg6Xp5fHbBXJsxcfa', pb: '100%' },
-  { id: '1nnwl3nxy6xGtiMw0fi4gTM4UKXBSl_Fv', pb: '100%' },
-  { id: '1yzNmaVGsV-WhUIApGgU2IDbCaRMysmHT', pb: '177%' },
-  { id: '1dZjUQI3crEOQUJj0hvVAJ2qQsGLD-n1A', pb: '100%' },
-  { id: '1asdczp_GWCamDKwCoacWUmTQEKeqzbtD', pb: '100%' },
-  { id: '1be440mc3Rp7r3h4tVj9jejavewhT2CQr', pb: '100%' },
-  { id: '1OcJB-FjTXpf-YeP7VJ4Ng4TpifZ5n85g', pb: '100%' },
-  { id: '1tkpXm7jepdzIm04C0WWaLqo9ENs1pNED', pb: '100%' },
-  { id: '1I9sAjFT0IhVfQ3Vm1LkFv6txsYRKaYhc', pb: '100%' },
-  { id: '1Dy57f94jIZGHPkUSGWQO3UyA218KripY', pb: '177%' },
-  { id: '1By0l7CEVRHApcSfzaQW6mMnA3izIB6FM', pb: '177%' },
-  { id: '1SJ-HeCH4XTHcUlEanIotk0NQdDAxzmOZ', pb: '56%' },
-  { id: '1Sc1PhkPzn_7nd_lAv3SJ5wxfBSwdZqNO', pb: '56%' },
-  { id: '1Br8V5IcelirnfudCUJHNWw33IkB8bdoy', pb: '177%' },
-  { id: '1hb-STtGuDB7ziyWqGHssUKlYvO9W2LIa', pb: '177%' },
-  { id: '1HDGaQ3JQvMtvF5dlmobuR4yIakDNrJfU', pb: '177%' },
-  { id: '1wUpeSlnhqwG9b9vSoOBK6rlclney6uu2', pb: '177%' },
-  { id: '1gD7Lg4bHE5TASBdl2gH0KdQveA_Uv6pG', pb: '177%' },
-  { id: '14XGlFb46xPfnj8cOqRdVCB9mwIYGgL_G', pb: '177%' },
-  { id: '1IVdFv2iMdRqOHPO_jnzgL2V1_v-qRCXZ', pb: '177%' },
-  { id: '15MLWJ2HILraRrqufCsUgm184ZLpwlsEt', pb: '177%' },
-  { id: '1l13yvIh7qIuD0ECACmPV2_jY-GYqljwT', pb: '177%' },
-  { id: '1zHq-JmwYq9cRk_ZdZEw9OU-6HfVmVZ9f', pb: '177%' },
-  { id: '1kgFqke1ekiYNNay1162zIJiU8xu1twao', pb: '177%' },
-  { id: '1rr9ugXiFUuQJ11cWRXj0IesK2eHBf9P4', pb: '100%' },
-  { id: '1kGEcun3BGc6aMUhXI668rOKt-MlyRlUz', pb: '56%' },
-  { id: '1owJ8eenLYfWbgqeew09M8ueeZu8zj63U', pb: '56%' },
-  { id: '1jCM92xV4FRQfvYzoTsrrehMcPBcIVe-W', pb: '56%' },
-  { id: '1_v8IYXmyZgB_iShib9hu4St8vVH99lY8', pb: '56%' },
-  { id: '1-KizujptdQBzgXgtqQ7jdGzGUdY1CDde', pb: '56%' },
-  { id: '1ic-DLX6BebSRvKFXMhXwEqJfgSZiVdEE', pb: '177%' },
-  { id: '1XAQC7i6nJ9b5OWbFrJRJJaT13YyU0e-n', pb: '177%' },
-  { id: '1e4JbhIk8CTwtBAg-_jPJLz6686CMQKZT', pb: '177%' },
-  { id: '1SzLWdyCM-K1nQ79BN-pFAv-jCleVTJDy', pb: '177%' },
-  { id: '1lahmkwwuk0kBrQOAcHLzHb8UmspkQD0w', pb: '177%' },
-  { id: '1X6-KeU6-qmBoeI9lx_vv6yyg6diarvFn', pb: '177%' },
-  { id: '12_Yi3CmNC43lGPM_dVplRdix61bQcScE', pb: '177%' },
-  { id: '1McMKx3c-756_PfIm2_2NHuUioxbIi7IS', pb: '100%' },
-  { id: '1VNhMaGN3aP1Ji_pXp9hJBSDOZkOCFn3Z', pb: '177%' },
-  { id: '1D7x1iBmExcIj1PeKwffzOVLyeinftA63', pb: '177%' },
-  { id: '1Qm_5K6Lvcz2hp5yzSVMkHR5qO9kz3-Tu', pb: '177%' },
-  { id: '1zoAnEleNOck6vHTo9PhQ1fvJnsYBexgN', pb: '177%' },
-  { id: '1sUJtfFDB_ASKWIZ-iLUsYlbJwQE9Sbk9', pb: '177%' },
-  { id: '1QtSYL6BJU4ndG6DZLW6TFeH2WShvNmTs', pb: '177%' },
-  { id: '1udcMPJGcxnNbnvZkgn-nbihBTloW9aQi', pb: '56%' },
-  { id: '1-c7p6Mygkd6mZWqTPP7-0qssFf3NCx_4', pb: '177%' },
-  { id: '1tU14oyhEBBdVdGaDmOrpaPy-IvIzjnnR', pb: '177%' },
-  { id: '1_L1xTRKVA5uQ2Pj96redBqe62DKqTJQn', pb: '177%' },
-  { id: '1SSNvd1tjNpczC6EmjTcd2E0xLOzMWQbK', pb: '177%' },
-  { id: '1rdOUPT9uLc_V_5uyzk_voRiHIeIQc2OH', pb: '100%' },
-  { id: '1Vy5_vSjmGoSp72po0MS1aVz3gGmyZxjQ', pb: '177%' },
-  { id: '1-_hFoWF7gPA9mJ_EsNZOEEG4tx1ok9Sy', pb: '177%' },
-  { id: '1jqHhDN2Gc7dErkyfqcHSdqpGV77MUvY9', pb: '177%' },
-  { id: '1dK3x_kOFS2_71xAnkllqtyKVyn5Ct32b', pb: '177%' },
-  { id: '1fThwmNwyZxuD4JR8E0HUaVh1MCowf0hu', pb: '177%' },
-  { id: '1NHvUZMxibsOeijd4rcs0f2nmKRP2mLS2', pb: '56%' },
-  { id: '1lzxDcUWR21a9pY6fTvPEsxxAvAzk7JuG', pb: '56%' },
-  { id: '14Z72JKWEfGuLkGV6Lr2TFF6878lKfaUQ', pb: '100%' },
-  { id: '1SPHU-2RAlCeHk7BeOgB-Vhy6euo7NdEg', pb: '177%' },
-  { id: '15qhyC7-hxDHecUIkzy-k0_5eSTJGX754', pb: '177%' },
-  { id: '1A6TuAnjLzclL3Lw45BKL28zA4VT-US64', pb: '177%' },
-  { id: '1jRXzYkJzl0YHUA0chJocHtHqcudixNmD', pb: '177%' },
-  { id: '1NqFgh8zPfqqKhZAsoYkTBCclstg769Nz', pb: '177%' },
-  { id: '1tafMm7TpCgUfuGeMhUDJ6E1ON_0pE2YY', pb: '177%' },
-  { id: '1pOdsPsTAMHHl5aLT4j38BQ5P3qdnIdbe', pb: '177%' },
-  { id: '1ZTiuQI5f-UxLnSt7sawk8LsNnRG_QEVo', pb: '177%' },
-  { id: '1_IE86tiy4aDzg8M7q9Fq13h25Kb66Ts7', pb: '177%' },
-  { id: '11YS-WyntaR7aX1zuwTCww6pDUi5EgvGB', pb: '100%' },
-  { id: '1dpVlrB5vBd1W69v4Z4jnPdGxQey2BJIp', pb: '100%' },
-  { id: '1WG9GdNr6AdLruqj6PDmZuIjoQzYG106m', pb: '177%' },
-  { id: '10YcAQ7hz6GrVQzZIByVgbNPI_g-vdHX9', pb: '177%' },
-  { id: '1bObmLsfjabwhvPKp0X-qztSXNUaq6NNG', pb: '177%' },
-  { id: '1gaHIXNBK8EZ0dRfEvPGZPNlBs76R4lRL', pb: '56%' },
-  { id: '1jCsVPjUxEaKpzsaHDTbdi59idvvm3DsT', pb: '177%' },
-  { id: '1AaAXeC3tkPka4CWc7N9xm0Zp2AyOGZf_', pb: '56%' },
-  { id: '1o_tVUirV8PkxyF5PzodVgbEYB-wPUJc9', pb: '177%' },
-  { id: '168hqdLZB3sLB6XOqDjAW8bVl2vrrbRYL', pb: '177%' },
-  { id: '1F7btvagRIBjHfx_VBoN9oEtd6Zkv8W0D', pb: '177%' },
-  { id: '1UN-hdqleBbsFAcIf8gRvr9N7zYTSiV1S', pb: '56%' },
-  { id: '1E8KwYPfiRejP8OQBCtqf8bCN7YgHFG7Y', pb: '100%' },
-  { id: '1223A6G7Fue4rTNz984oR0Ft_jJe5Zzgl', pb: '100%' },
-  { id: '1NnLU3vWpCDT2cuye9Q256sdQU83hZydK', pb: '56%' },
-  { id: '1dk11cUlAI0tVh8pIh5YioiF7XRCdlNG2', pb: '177%' },
-  { id: '1dPi3R6b7iySv0hOJmwisc9HuTdfkIXXG', pb: '177%' },
-  { id: '19ph1IFLGixb1aZz_j6v0zN7hQuMgoQE_', pb: '100%' },
-  { id: '1e0IHrfQf4nDISCyxyfx87RKtB3SU7Mxi', pb: '177%' },
-  { id: '1vT9x0M_L97aiTVPy-OFOGTTw3vNwG7Lg', pb: '177%' },
-  { id: '1x4lFuwi1_e2ZbdLAe2ilWJziYOBKfdQ5', pb: '56%' },
-  { id: '1q70h6b-sFelfmWVI3f_H-WuJ9tisGga4', pb: '177%' },
-  { id: '1BZh_3cmCGzuB3CVwqHfRefJ_h9onPgV8', pb: '177%' },
-  { id: '1JFrsl1neyuSLpl9WItjN2iPOVLLSQwT1', pb: '177%' },
-  { id: '1-ltvmyabOBtJ3Uw1laexK3-uFSRo72IF', pb: '177%' },
-  { id: '1kiRWe0J38COAqLLmJw5eZxNEVmw94-X1', pb: '100%' },
-  { id: '1hEIIorz4f8P9CLIazuXhvYw27TVUalcX', pb: '177%' },
-  { id: '1drkiDQQFCuajxP8RC1kJ0obyJrrGE0NP', pb: '177%' },
-  { id: '1p44UewZ3gI7W2m348iKYudLpq3nlSg2a', pb: '177%' },
-  { id: '1Oa3SjSO3tcoQQqpcGq6gej5_XcUEnOwm', pb: '177%' },
-  { id: '1vU09d7qtGwK90f0tnuE7p6j_IArigwJg', pb: '177%' },
-  { id: '1HHjGrh8aCbwjdX-Pyl86AaMJE7EgEfDi', pb: '177%' },
-  { id: '1UONgmYCnDVoabfhQQoMMorHlp_Ujt2C0', pb: '177%' },
-  { id: '1Db9P8fEVv8AMlAGhI5dxUsYPg8r3jYKO', pb: '56%' },
-  { id: '14Nx3LIkFCSAHLaCh1Di56wLL5Sa9rxIo', pb: '177%' },
-  { id: '1JLefgtUhpBt-wuheN3oTTC4U1XtWqyzC', pb: '177%' },
-  { id: '1OpP6JROdrnMhKBpcYPw47R42BBtG-Lx2', pb: '177%' },
-  { id: '1BurTnfVL-ni4MTlxpqx-fDVXTnKI4-ZC', pb: '177%' },
-  { id: '12TIqCxy6HRuPIuF_5L98O1fP-D_GlMla', pb: '200%' },
-  { id: '10esmowt371v5viuEOi63mGKs4Of9AsQ4', pb: '100%' },
-  { id: '18c5oZRoBI2VMHfW6zdYBwlBfmqDoRGls', pb: '177%' },
-  { id: '1ze8NHfbapj1Hp3mXKr7_LgxL8Bny--sZ', pb: '177%' },
-  { id: '1ygg6D4fm5q8V-yk3EyYeehPxQKhwsnZL', pb: '177%' },
-  { id: '1mDVY-zyQKPnJ39pBEnzMVc07l42-Bla4', pb: '177%' },
-  { id: '1NangmHuIIa4X1bEOrY23m1FIHVHWXubM', pb: '100%' },
-  { id: '1CH6L_zGcG1RPMKU8PiRH8A54cGDIJFcb', pb: '177%' },
-  { id: '1fNOnmcMzhSyX0dQA_5OziwlqVTr3vmKK', pb: '100%' },
-  { id: '1UUkf3hjuTB7EiNPioass0VTnhy3GZue6', pb: '177%' },
-  { id: '1vBV75wQ55pHS9Kr0tA61eatmMnQ1V9Lk', pb: '177%' },
-  { id: '1d8gMknj0kI1Jr18xV_mgCcSivzTdKC4t', pb: '177%' },
-  { id: '1E8Yn04jgf6Lnh5jvVkiRK-RBDjwjIWrf', pb: '100%' },
-  { id: '15uyBhbuPB8W_lI1pvgzESsGsqUWD_qi4', pb: '100%' },
-  { id: '1NSXJDWTxQ7oWRCL4w-J7Nuerogvh_LE9', pb: '177%' },
-  { id: '10wp4PuVo_M7cNWbj_UpyDoAcp9IBWYOE', pb: '177%' },
-  { id: '1v-jmI7a0tWXEcIrnTxmcS-Qo2GkI8XPZ', pb: '177%' },
-  { id: '1Rb2SVMTrLhCoA5bwTsjhg8nXKGAIE5fx', pb: '100%' },
-  { id: '11uxATaeDB-tFP0tv4F9RlqdmBEuf1CYs', pb: '177%' },
-  { id: '16GMiVniJJE-21aWdkaG_1wGd2gS5kjlo', pb: '100%' },
-  { id: '1DZyy6XNR2anK-dQUW_aSloH_nziEYr9P', pb: '177%' },
-  { id: '1u74VXTVAW9HkP7VUpDQFCgS3nRI4yzie', pb: '177%' },
-  { id: '14jmcB7RL0iqfptQvQ0BlEZy987E7yQyE', pb: '177%' },
-  { id: '1kZWqasbppJLtXlCd3BBIU4FuRbheiC4f', pb: '177%' },
-  { id: '1lzRp37LW_7GqXUoPVamTrAPjyC4gG3FX', pb: '56%' },
-  { id: '16MvTIaxs6s-_MmQy3OvNG1Q1uBTBiFLX', pb: '177%' },
-  { id: '173WjfZf9rOZQiar6Z8K74fXmxhdJvSyN', pb: '177%' },
-  { id: '1vf9g43O-mqitJQ8-7aI3LsfVpIPj6eYR', pb: '177%' },
-  { id: '1oGNB7UutFC8HDk0rxW3MgQ93tgQjwJPO', pb: '177%' },
-  { id: '1HkWWUjekv8Fwl_P4vjjqXa2IwINBML5A', pb: '177%' },
-  { id: '16Qo8Fc4tBUZ4yI1KOdnkSJIr5Qr9fvEl', pb: '177%' },
-  { id: '1YKab4am_3H0G6zmOklW0uj-EZPmnWM3M', pb: '177%' },
-  { id: '1UyuQ52hz6m-Hy6QXAXrpDvKi2wB2diSP', pb: '177%' },
-  { id: '1_GGbp8mbH4ZEvg3y3e0b8FqGyDeXJJLg', pb: '177%' },
-  { id: '1rN-mcDDN_3uFDq6vX52vsO8Ua7adjT0M', pb: '177%' },
-  { id: '15SG8qe8Mz3vT2B06C5gbBnKtquRPNWVD', pb: '177%' },
-  { id: '1l3CbBU-vBAcsaLEKtiOXloD7YF5odffj', pb: '177%' },
-  { id: '1FRSTE4-Hsnng1uFTPBKL39FQVRIDbnVo', pb: '56%' },
-  { id: '1wfLywV5XxrtL9NC37iR0wmniP42MShvc', pb: '56%' },
-  { id: '1TBdVLsO88hFSX0imdcDSWHhTUhbx_pMm', pb: '177%' },
-  { id: '1s2VNNB-63qXESEWU_2zSjvJ6x6QeWSqf', pb: '177%' },
-  { id: '1BGmC5GfzdvuPfpizCT9HK_egusp_Baue', pb: '177%' },
-  { id: '1uzpk7pWILG3NFU2m3TVrWFH-HkcoZFRu', pb: '177%' },
-  { id: '1icEu2DPymmq2nbQj8x4_molmZio1wP9n', pb: '177%' },
-  { id: '1ul3lakl38dnO1Qgb1thg81gz6s_FlEuv', pb: '177%' },
-  { id: '1W3wYmp2Hezb4C6uIXHN9tSQCxBdZnBwf', pb: '177%' },
-  { id: '1Z1en_8CwiVq9ZxcY_y8W-6LgoMnnlGto', pb: '177%' },
-  { id: '1AAZ8Czd_ccYItoFCVKg05qZg0hSpDZgx', pb: '177%' },
-  { id: '1m5znZoolULVCTZ5mbz91Y1R_3dB0OUdf', pb: '100%' },
-  { id: '1zyEGTv-OmUjt1B6Z0yDGgvo0z87SEM-s', pb: '177%' },
-  { id: '106FPh6rlwUtuWWJV9W3AL-GbUD0gQLl8', pb: '100%' },
-  { id: '1n3BjA1VlOUQiEEzGpyjFg26lMZtnA13C', pb: '177%' },
-  { id: '1TJw33wxZyn1iuyv0zDWx_tgN4BquZgWs', pb: '177%' },
-  { id: '1xpJW72rW4--a4z6MI5oI9XIjmVi2jDBR', pb: '177%' },
-  { id: '1kfsx84sigF6rW_m6753Ejyo2XD_uGSsx', pb: '177%' },
-  { id: '17zvWYhb9tL9imE1qBN2iriaeAJplwAn6', pb: '56%' },
+      {id:'1xvgX3UF4yik59F7k5BZjAT7RpT7h3N_Q', pb:'177%'},
+      {id:'1huLGCsnUKYw-eZpZXMjnCCpZXZV35bOi', pb:'56%'},
+      {id:'1bObmLsfjabwhvPKp0X-qztSXNUaq6NNG', pb:'177%'},
+      {id:'1NSXJDWTxQ7oWRCL4w-J7Nuerogvh_LE9', pb:'177%'},
+      {id:'1YKab4am_3H0G6zmOklW0uj-EZPmnWM3M', pb:'177%'},
+      {id:'1zyEGTv-OmUjt1B6Z0yDGgvo0z87SEM-s', pb:'177%'},
+      {id:'1ul3lakl38dnO1Qgb1thg81gz6s_FlEuv', pb:'177%'},
+      {id:'1W3wYmp2Hezb4C6uIXHN9tSQCxBdZnBwf', pb:'177%'},
+      {id:'1jCsVPjUxEaKpzsaHDTbdi59idvvm3DsT', pb:'177%'},
+      {id:'1vT9x0M_L97aiTVPy-OFOGTTw3vNwG7Lg', pb:'177%'},
+      {id:'1xBfPtTaUIylmjS06VbNYCWeFtBfywusR', pb:'177%'},
+      {id:'1pCIJAvuLllyhmU6PX6YS41-5fOQ4Z1_i', pb:'177%'},
+      {id:'1E5vdV_EJEysuaEo9Xx91kihG1o6To8_c', pb:'177%'},
+      {id:'1MSbBCjj9QRXSxoIwJymCp_tZl-GGztou', pb:'177%'},
+      {id:'1Sc1PhkPzn_7nd_lAv3SJ5wxfBSwdZqNO', pb:'56%'},
+      {id:'19ph1IFLGixb1aZz_j6v0zN7hQuMgoQE_', pb:'100%'},
+      {id:'1Db9P8fEVv8AMlAGhI5dxUsYPg8r3jYKO', pb:'56%'},
+      {id:'10esmowt371v5viuEOi63mGKs4Of9AsQ4', pb:'100%'},
+      {id:'173WjfZf9rOZQiar6Z8K74fXmxhdJvSyN', pb:'177%'},
+      {id:'1u74VXTVAW9HkP7VUpDQFCgS3nRI4yzie', pb:'177%'},
+      {id:'1NangmHuIIa4X1bEOrY23m1FIHVHWXubM', pb:'100%'},
+      {id:'1Dy57f94jIZGHPkUSGWQO3UyA218KripY', pb:'177%'},
+      {id:'1EO9yhkHfJPSWPuEP-CCHLMoQepPtNWkX', pb:'177%'},
+      {id:'1ac79eY1wziJcWL9JtayLDMWq5q8DiJ-a', pb:'177%'},
+      {id:'1Yiapiud0o_w1GBsSoHYzqa9ETvMp7SIg', pb:'177%'},
+      {id:'1TBdVLsO88hFSX0imdcDSWHhTUhbx_pMm', pb:'177%'},
+      {id:'1q38POwvwcJ6D42fMHBC-1OhnakDTc1Lf', pb:'56%'},
+      {id:'1SJ-HeCH4XTHcUlEanIotk0NQdDAxzmOZ', pb:'56%'},
+      {id:'1hb-STtGuDB7ziyWqGHssUKlYvO9W2LIa', pb:'177%'},
+      {id:'1gD7Lg4bHE5TASBdl2gH0KdQveA_Uv6pG', pb:'177%'},
+      {id:'1l13yvIh7qIuD0ECACmPV2_jY-GYqljwT', pb:'177%'},
+      {id:'1ic-DLX6BebSRvKFXMhXwEqJfgSZiVdEE', pb:'177%'},
+      {id:'1e4JbhIk8CTwtBAg-_jPJLz6686CMQKZT', pb:'177%'},
+      {id:'1_L1xTRKVA5uQ2Pj96redBqe62DKqTJQn', pb:'177%'},
+      {id:'15qhyC7-hxDHecUIkzy-k0_5eSTJGX754', pb:'177%'},
+      {id:'1JFrsl1neyuSLpl9WItjN2iPOVLLSQwT1', pb:'177%'},
+      {id:'11YS-WyntaR7aX1zuwTCww6pDUi5EgvGB', pb:'100%'},
+      {id:'1Oa3SjSO3tcoQQqpcGq6gej5_XcUEnOwm', pb:'177%'},
+      {id:'1kZWqasbppJLtXlCd3BBIU4FuRbheiC4f', pb:'177%'},
+      {id:'1_GGbp8mbH4ZEvg3y3e0b8FqGyDeXJJLg', pb:'177%'},
+      {id:'1m5znZoolULVCTZ5mbz91Y1R_3dB0OUdf', pb:'100%'},
+      {id:'1n3BjA1VlOUQiEEzGpyjFg26lMZtnA13C', pb:'177%'},
+      {id:'16GMiVniJJE-21aWdkaG_1wGd2gS5kjlo', pb:'100%'},
+      {id:'1UyuQ52hz6m-Hy6QXAXrpDvKi2wB2diSP', pb:'177%'},
+      {id:'1p44UewZ3gI7W2m348iKYudLpq3nlSg2a', pb:'177%'},
+      {id:'1ze8NHfbapj1Hp3mXKr7_LgxL8Bny--sZ', pb:'177%'},
+      {id:'1ygg6D4fm5q8V-yk3EyYeehPxQKhwsnZL', pb:'177%'},
+      {id:'1gaHIXNBK8EZ0dRfEvPGZPNlBs76R4lRL', pb:'56%'},
+      {id:'1e0IHrfQf4nDISCyxyfx87RKtB3SU7Mxi', pb:'177%'},
+      {id:'1ZTiuQI5f-UxLnSt7sawk8LsNnRG_QEVo', pb:'177%'},
+      {id:'1dK3x_kOFS2_71xAnkllqtyKVyn5Ct32b', pb:'177%'},
+      {id:'1Vy5_vSjmGoSp72po0MS1aVz3gGmyZxjQ', pb:'177%'},
+      {id:'1XAQC7i6nJ9b5OWbFrJRJJaT13YyU0e-n', pb:'177%'},
+      {id:'1lahmkwwuk0kBrQOAcHLzHb8UmspkQD0w', pb:'177%'},
+      {id:'1Up9mYxI0zBZsq1qat6L_mqF5SHpNui7E', pb:'177.78%'},
+      {id:'1UubfvniRUko9eOUW_ghr3WK9a_UhrEkh', pb:'177%'},
+      {id:'1YXcBbBg1oshoW_RmFFs6V_teNCGoDTmn', pb:'177%'},
+      {id:'1t1andWY46cemmo92lERg3uMjAN4YAK_W', pb:'177.78%'},
+      {id:'1vFzA9_mlW-e0fojzg6Xp5fHbBXJsxcfa', pb:'100%'},
+      {id:'1I9sAjFT0IhVfQ3Vm1LkFv6txsYRKaYhc', pb:'100%'},
+      {id:'1kgFqke1ekiYNNay1162zIJiU8xu1twao', pb:'177%'},
+      {id:'1D7x1iBmExcIj1PeKwffzOVLyeinftA63', pb:'177%'},
+      {id:'1-c7p6Mygkd6mZWqTPP7-0qssFf3NCx_4', pb:'177%'},
+      {id:'1SSNvd1tjNpczC6EmjTcd2E0xLOzMWQbK', pb:'177%'},
+      {id:'1jqHhDN2Gc7dErkyfqcHSdqpGV77MUvY9', pb:'177%'},
+      {id:'1udcMPJGcxnNbnvZkgn-nbihBTloW9aQi', pb:'56%'},
+      {id:'1zoAnEleNOck6vHTo9PhQ1fvJnsYBexgN', pb:'177%'},
+      {id:'1gbSuLzz6lLaElX2-uJ4auNcCYhd2Ep5Q', pb:'177%'},
+      {id:'14Z72JKWEfGuLkGV6Lr2TFF6878lKfaUQ', pb:'100%'},
+      {id:'1yzNmaVGsV-WhUIApGgU2IDbCaRMysmHT', pb:'177%'},
+      {id:'15MLWJ2HILraRrqufCsUgm184ZLpwlsEt', pb:'177%'},
+      {id:'1By0l7CEVRHApcSfzaQW6mMnA3izIB6FM', pb:'177%'},
+      {id:'1vFcN5ExhleGSN_a2fqMovjdEW6bY-0BB', pb:'177%'},
+      {id:'1HDGaQ3JQvMtvF5dlmobuR4yIakDNrJfU', pb:'177%'},
+      {id:'1tafMm7TpCgUfuGeMhUDJ6E1ON_0pE2YY', pb:'177%'},
+      {id:'1BurTnfVL-ni4MTlxpqx-fDVXTnKI4-ZC', pb:'177%'},
+      {id:'1hEIIorz4f8P9CLIazuXhvYw27TVUalcX', pb:'177%'},
+      {id:'1v-jmI7a0tWXEcIrnTxmcS-Qo2GkI8XPZ', pb:'177%'},
+      {id:'1nDZOMIuRIhMrWxe-c2TeowMVI6dtHLJv', pb:'177%'},
+      {id:'1H4q3W6XC3_FRpWwUINfLpqCjzayyP05f', pb:'177%'},
+      {id:'18dUCj3AQgE6bDFo2hJCmx1h6WxbxnHTt', pb:'177%'},
+      {id:'1dIpV9sShLWSvtrk62nHMlswoqbTP7dKF', pb:'177%'},
+      {id:'1TAR-99Sb11ZwUe1UyjTElWGytbIwIxU_', pb:'177%'},
+      {id:'1be440mc3Rp7r3h4tVj9jejavewhT2CQr', pb:'100%'},
+      {id:'1SzLWdyCM-K1nQ79BN-pFAv-jCleVTJDy', pb:'177%'},
+      {id:'1X6-KeU6-qmBoeI9lx_vv6yyg6diarvFn', pb:'177%'},
+      {id:'1UONgmYCnDVoabfhQQoMMorHlp_Ujt2C0', pb:'177%'},
+      {id:'1HHjGrh8aCbwjdX-Pyl86AaMJE7EgEfDi', pb:'177%'},
+      {id:'1SPHU-2RAlCeHk7BeOgB-Vhy6euo7NdEg', pb:'177%'},
+      {id:'1NqFgh8zPfqqKhZAsoYkTBCclstg769Nz', pb:'177%'},
+      {id:'1NnLU3vWpCDT2cuye9Q256sdQU83hZydK', pb:'56%'},
+      {id:'1-ltvmyabOBtJ3Uw1laexK3-uFSRo72IF', pb:'177%'},
+      {id:'1icEu2DPymmq2nbQj8x4_molmZio1wP9n', pb:'177%'},
+      {id:'15SG8qe8Mz3vT2B06C5gbBnKtquRPNWVD', pb:'177%'},
+      {id:'1rN-mcDDN_3uFDq6vX52vsO8Ua7adjT0M', pb:'177%'},
+      {id:'1lzxDcUWR21a9pY6fTvPEsxxAvAzk7JuG', pb:'56%'},
+      {id:'1WG9GdNr6AdLruqj6PDmZuIjoQzYG106m', pb:'177%'},
+      {id:'1BZh_3cmCGzuB3CVwqHfRefJ_h9onPgV8', pb:'177%'},
+      {id:'1vU09d7qtGwK90f0tnuE7p6j_IArigwJg', pb:'177%'},
+      {id:'1mDVY-zyQKPnJ39pBEnzMVc07l42-Bla4', pb:'177%'},
+      {id:'12_Yi3CmNC43lGPM_dVplRdix61bQcScE', pb:'177%'},
+      {id:'1VhZRISG4KQ7QdfN9Un7YFxrgieF45sFg', pb:'100%'},
+      {id:'1MLftfVUF5H1oKQbFvPmyYB0G0wN07aVT', pb:'56%'},
+      {id:'10YcAQ7hz6GrVQzZIByVgbNPI_g-vdHX9', pb:'177%'},
+      {id:'1tU14oyhEBBdVdGaDmOrpaPy-IvIzjnnR', pb:'177%'},
+      {id:'1NHvUZMxibsOeijd4rcs0f2nmKRP2mLS2', pb:'56%'},
+      {id:'1Qm_5K6Lvcz2hp5yzSVMkHR5qO9kz3-Tu', pb:'177%'},
+      {id:'1gvP3qOEYD25FG43lFPdFpKodJNjDolgz', pb:'56%'},
+      {id:'1UvgwDkeAsi2xw2ADPzFvEgGltoWg68vN', pb:'177%'},
+      {id:'1smhqB4RSaHt_iNT179sYfv415lq-mjyx', pb:'177%'},
+      {id:'1A6TuAnjLzclL3Lw45BKL28zA4VT-US64', pb:'177%'},
+      {id:'1JLefgtUhpBt-wuheN3oTTC4U1XtWqyzC', pb:'177%'},
+      {id:'1DZyy6XNR2anK-dQUW_aSloH_nziEYr9P', pb:'177%'},
+      {id:'1Z1en_8CwiVq9ZxcY_y8W-6LgoMnnlGto', pb:'177%'},
+      {id:'1CH6L_zGcG1RPMKU8PiRH8A54cGDIJFcb', pb:'177%'},
+      {id:'1drkiDQQFCuajxP8RC1kJ0obyJrrGE0NP', pb:'177%'},
+      {id:'1QtSYL6BJU4ndG6DZLW6TFeH2WShvNmTs', pb:'177%'},
+      {id:'1-7xrPL3LxzZR_1qRrEEwy43Golbdh9kb', pb:'177%'},
+      {id:'1TJw33wxZyn1iuyv0zDWx_tgN4BquZgWs', pb:'177%'},
+      {id:'1l3CbBU-vBAcsaLEKtiOXloD7YF5odffj', pb:'177%'},
+      {id:'1xpJW72rW4--a4z6MI5oI9XIjmVi2jDBR', pb:'177%'},
+      {id:'1kfsx84sigF6rW_m6753Ejyo2XD_uGSsx', pb:'177%'},
+      {id:'1fThwmNwyZxuD4JR8E0HUaVh1MCowf0hu', pb:'177%'},
+      {id:'1uzpk7pWILG3NFU2m3TVrWFH-HkcoZFRu', pb:'177%'}
     ]
   }
 ];
@@ -1460,19 +1533,19 @@ const SECTION_DATA = [
 // ══════════════════════════════════════════════════════════
 const I18N = {
   en: {
-    'nav.about':'About','nav.works':'Works','nav.skills':'Skills','nav.contact':'Contact','nav.calc':'Estimate',
+    'nav.reel':'Showreel','nav.about':'About','nav.works':'Works','nav.skills':'Skills','nav.contact':'Contact','nav.calc':'Estimate',
     'hero.label':'Motion Designer / AI Video Creator · Minsk / Remote',
     'hero.role':'I build <em>high-conversion ad creatives</em> at the intersection of<br> classic motion design and <em>generative AI</em>',
-    'hero.badge1':'Freelance · ex-Aiby','hero.badge2':'3+ years of experience','hero.cta':'View works',
+    'hero.badge1':'Freelance · ex-Aiby','hero.badge2':'3+ years of experience','hero.reel':'▶ Showreel 2027','hero.cta':'View works','reel.label':'— Featured Reel','reel.drive':'Drive 1080p ↗','reel.play':'WATCH SHOWREEL 2027 · 1080P','hero.cv':'CV','cv.badge':'RESUME · DOCUMENT','cv.title':'CURRICULUM VITAE','cv.download':'Download','cv.newtab':'Open ↗',
     'about.label':'— About','about.h1':'AI Motion','about.h2':'Designer',
     'about.text':'Motion Designer &amp; AI Video Creator with 3+ years of commercial experience in performance marketing and advertising creatives. I specialise in hybrid video production — fusing classic motion design in After Effects with cutting-edge generative AI models.<br><br>Now working as an independent freelance creator for international brands, agencies, and tech products. Previously crafted performance video creatives at <strong>Aiby</strong> (ex-Aiby), scaling global AI apps through viral video production.',
-    'stack.title':'AI Production Stack','stack.video':'Video generation','stack.img':'Images &amp; prompts','stack.audio':'Audio &amp; voiceover',
+    'stack.title':'AI Production Stack','stack.video':'Video generation','stack.img':'Images & prompts','stack.audio':'Audio & voiceover',
     'stack.auto':'Automation','stack.autov':'n8n · custom AE scripts · ExtendScript','stack.base':'Base AI tech',
     'stat.years':'years of experience','stat.tools':'AI tools in production','stat.projects':'projects','stat.trends':'trends per day',
     'works.t1':'MY','works.t2':'Works','works.label':'— Portfolio','skills.label':'— What I do',
     'contact.label':"— Let's work together",
     'contact.t1':'Got a','contact.t2':'project?','contact.t3':'Message','contact.t4':'me.',
-    'contact.drive':'Portfolio Drive',
+    'contact.cv':'CV',
     'cta.main':'Calculate & Start',
     'cta.note':'Instant price estimate for your idea — 60 seconds',
     'acc.role':'ROLE: MOTION DESIGNER / AI VIDEO CREATOR','acc.videos':'videos',
@@ -1526,10 +1599,10 @@ const I18N = {
     'bridge.btn':'Calculate Budget'
   },
   ru: {
-    'nav.about':'О себе','nav.works':'Работы','nav.skills':'Навыки','nav.contact':'Контакты','nav.calc':'Рассчитать',
+    'nav.reel':'Шоурил','nav.about':'О себе','nav.works':'Работы','nav.skills':'Навыки','nav.contact':'Контакты','nav.calc':'Рассчитать',
     'hero.label':'Моушн-дизайнер / AI Video Creator · Минск / Удалённо',
     'hero.role':'Создаю <em>рекламные креативы</em> на стыке<br> классического моушн-дизайна и <em>генеративного AI</em>',
-    'hero.badge1':'Фриланс · ex-Aiby','hero.badge2':'3+ года опыта','hero.cta':'Смотреть работы',
+    'hero.badge1':'Фриланс · ex-Aiby','hero.badge2':'3+ года опыта','hero.reel':'▶ Шоурил 2027','hero.cta':'Смотреть работы','reel.label':'— Главный шоурил','reel.drive':'На Drive ↗','reel.play':'СМОТРЕТЬ ШОУРИЛ 2027 · 1080P','hero.cv':'Резюме','cv.badge':'РЕЗЮМЕ · ДОКУМЕНТ','cv.title':'CURRICULUM VITAE','cv.download':'Скачать','cv.newtab':'Открыть ↗',
     'about.label':'— О себе','about.h1':'AI Motion','about.h2':'Designer',
     'about.text':'Motion Designer и AI Video Creator с 3+ годами коммерческого опыта в перформанс-маркетинге и рекламных креативах. Специализируюсь на гибридном видеопродакшене — объединяю классический моушн-дизайн в After Effects с передовыми генеративными нейросетями.<br><br>Сейчас работаю на фрилансе с международными брендами, агентствами и продуктовыми командами. Ранее создавал высококонверсионные видеокреативы в <strong>Aiby</strong> (ex-Aiby), масштабируя глобальные AI-продукты.',
     'stack.title':'AI Production Stack','stack.video':'Генерация видео','stack.img':'Изображения и промпты','stack.audio':'Аудио и войсовер',
@@ -1538,7 +1611,7 @@ const I18N = {
     'works.t1':'Мои','works.t2':'Работы','works.label':'— Портфолио','skills.label':'— Что я умею',
     'contact.label':'— Давайте работать',
     'contact.t1':'Есть','contact.t2':'проект?','contact.t3':'Напишите','contact.t4':'мне.',
-    'contact.drive':'Портфолио на Drive',
+    'contact.cv':'Резюме',
     'cta.main':'Рассчитать проект',
     'cta.note':'Мгновенный расчёт бюджета вашей идеи за 60 секунд',
     'acc.role':'РОЛЬ: MOTION DESIGNER / AI VIDEO CREATOR','acc.videos':'видео',
@@ -1606,6 +1679,10 @@ function applyLang(next){
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
 
+  const cvHref = LANG === 'ru' ? 'cv-ru.pdf' : 'cv-en.pdf';
+  const dl = document.getElementById('cv-download-btn'); if (dl) { dl.href = cvHref; dl.download = LANG === 'ru' ? 'Gleb_Chernenko_CV_RU.pdf' : 'Gleb_Chernenko_CV_EN.pdf'; }
+  const cvF = document.getElementById('cv-frame'); if (cvF && document.getElementById('cv-modal')?.classList.contains('open')) cvF.src = cvHref + '?v=2#toolbar=0&navpanes=0';
+  const cPill = document.getElementById('cursor-pill'); if (cPill) cPill.textContent = LANG === 'ru' ? 'СМОТРЕТЬ' : 'PLAY';
   renderMarquee(); renderSkills(); renderWorks();
   if (typeof updateCalcTexts === 'function') updateCalcTexts();
   try{ localStorage.setItem('lang', LANG); }catch(e){}
@@ -1685,10 +1762,7 @@ function closeLightbox(){
 }
 
 function getCardTag(i, secIdx){
-  if (secIdx === 0) {
-    return (i === 0) ? (LANG === 'ru' ? 'Шоурил' : 'Showreel') : (LANG === 'ru' ? 'Топ работа' : 'Best Work');
-  }
-  return (LANG === 'ru' ? 'AI & МОУШН' : 'AI & MOTION');
+  return (LANG === 'ru') ? 'AI & МОУШН' : 'AI & MOTION';
 }
 
 function buildCard(v, i, tag, secIdx){
@@ -1774,56 +1848,106 @@ function buildMasonry(videos, tag, carousel){
   for (let c = 1; c < count; c++) if (heights[c] < heights[bridgeTarget]) bridgeTarget = c;
   columns[bridgeTarget].appendChild(bridge);
 }
-// Both sections start COLLAPSED — the visitor opens what they want.
-function buildSection(sec, idx){
-  const acc = document.createElement('div');
-  acc.className = 'accordion glass sheen';
-  acc.id = `ai-folder-${idx}`;
-  acc.innerHTML = '<span class="sheen-dot"></span>';
+let WORKS_COLLAPSED = false;
 
-  const carousel = document.createElement('div');
-  carousel.className = 'carousel';
-  carousel.id = `car-${idx}`;
-  buildMasonry(sec.videos, sec.tag, carousel, idx);
+function renderWorks(){
+  const root = document.getElementById('accordions');
+  const topBtn = document.getElementById('works-toggle-top');
+  const topCalc = document.getElementById('works-top-calc-btn');
+  if (topCalc && !topCalc.dataset.bound) {
+    topCalc.dataset.bound = '1';
+    topCalc.addEventListener('click', () => { if (typeof openCalcModal === 'function') openCalcModal(); });
+  }
+  if (!root || !SECTION_DATA.length) return;
+  const sec = SECTION_DATA[0];
+  const total = sec.videos.length;
 
-  const meta = document.createElement('div');
-  meta.className = 'portfolio-meta';
-  meta.innerHTML = `<span class="meta-company">${sec.title}</span><span>${t('acc.role')}</span>`;
+  if (topBtn) {
+    topBtn.textContent = WORKS_COLLAPSED
+      ? (LANG === 'ru' ? `Развернуть (${total}) ↓` : `Expand (${total}) ↓`)
+      : (LANG === 'ru' ? 'Свернуть ↑' : 'Collapse ↑');
+    topBtn.onclick = () => {
+      WORKS_COLLAPSED = !WORKS_COLLAPSED;
+      renderWorks();
+    };
+  }
+
+  root.innerHTML = '';
+  if (WORKS_COLLAPSED) return;
+
+  const box = document.createElement('div');
+  box.className = 'accordion open glass sheen';
+  box.id = 'ai-folder-0';
+  box.innerHTML = '<span class="sheen-dot"></span>';
+
+  const shell = document.createElement('div');
+  shell.className = 'works-track-shell';
+
+  const track = document.createElement('div');
+  track.className = 'works-h-track';
+  track.id = 'car-0';
+
+  sec.videos.forEach((v, i) => {
+    track.appendChild(buildCard(v, i, sec.tag, 0));
+  });
+
+  const prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
+  prevBtn.className = 'works-nav-btn prev';
+  prevBtn.setAttribute('aria-label', 'Previous');
+  prevBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
+  prevBtn.addEventListener('click', () => {
+    track.scrollBy({ left: -Math.max(420, track.clientWidth * 0.72), behavior: 'smooth' });
+  });
+
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'works-nav-btn next';
+  nextBtn.setAttribute('aria-label', 'Next');
+  nextBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+  nextBtn.addEventListener('click', () => {
+    track.scrollBy({ left: Math.max(420, track.clientWidth * 0.72), behavior: 'smooth' });
+  });
+
+  // Smooth horizontal drag-to-scroll on desktop
+  let isDown = false, startX = 0, scrollStart = 0, moved = false;
+  track.addEventListener('mousedown', e => {
+    isDown = true; moved = false;
+    startX = e.pageX - track.offsetLeft;
+    scrollStart = track.scrollLeft;
+  });
+  window.addEventListener('mouseup', () => { isDown = false; });
+  track.addEventListener('mousemove', e => {
+    if (!isDown) return;
+    const x = e.pageX - track.offsetLeft;
+    if (Math.abs(x - startX) > 6) moved = true;
+    track.scrollLeft = scrollStart - (x - startX) * 1.25;
+  });
+  track.addEventListener('click', e => {
+    if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; }
+  }, true);
+
+  const calcBar = document.createElement('div');
+  calcBar.className = 'works-calc-bar';
+  calcBar.innerHTML = `<span class="works-calc-txt" data-i18n="bridge.title">${t('bridge.title')}</span><button type="button" id="works-top-calc-btn" class="works-calc-btn"><span data-i18n="bridge.btn">${t('bridge.btn')}</span> ⚡</button>`;
+  calcBar.querySelector('#works-top-calc-btn').addEventListener('click', () => {
+    if (typeof openCalcModal === 'function') openCalcModal();
+  });
+
+  shell.appendChild(track);
 
   const wrap = document.createElement('div');
   wrap.className = 'carousel-wrap';
-  wrap.appendChild(carousel);
+  wrap.appendChild(shell);
 
   const body = document.createElement('div');
   body.className = 'accordion-body';
-  body.append(meta, wrap);
-
-  const header = document.createElement('div');
-  header.className = 'accordion-header';
-  header.innerHTML = `
-    <div class="acc-left">
-      <span class="acc-num">${String(idx+1).padStart(2,'0')}</span>
-      <span class="acc-title">${sec.title}</span>
-      <span class="acc-count">${sec.videos.length} ${t('acc.videos')}</span>
-    </div>
-    <div class="acc-arrow">
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-        <path d="M2 4.5L7 9.5L12 4.5" stroke="#f0eeff" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
-    </div>`;
-  header.addEventListener('click', () => {
-    const isOpen = acc.classList.contains('open');
-    document.querySelectorAll('.accordion').forEach(a => a.classList.remove('open'));
-    if (!isOpen) acc.classList.add('open');
-  });
-  acc.append(header, body);
-  return acc;
-}
-function renderWorks(){
-  const c = document.getElementById('accordions');
-  c.innerHTML = '';
-  SECTION_DATA.forEach((sec, i) => c.appendChild(buildSection(sec, i)));
-  bindSheen(c);
+  body.style.maxHeight = 'none';
+  body.style.opacity = '1';
+  body.appendChild(wrap);
+  box.append(calcBar, prevBtn, body, nextBtn);
+  root.appendChild(box);
+  bindSheen(root);
 }
 let lastCols = getMasonryColumnCount();
 window.addEventListener('resize', () => {
@@ -1868,52 +1992,106 @@ window.addEventListener('scroll', () => nav.classList.toggle('shrunk', window.sc
 
 if (window.matchMedia('(hover:hover)').matches){
   document.body.classList.add('has-cursor');
-  const cursor = document.getElementById('cursor'), ring = document.getElementById('cursor-ring');
-  let mx=0,my=0,rx=0,ry=0;
+  const prism = document.getElementById('cursor-prism');
+  let mx = -100, my = -100, px = -100, py = -100, vx = 0;
   document.addEventListener('mousemove', e => {
-    mx=e.clientX; my=e.clientY;
-    cursor.style.left=(mx-4.5)+'px'; cursor.style.top=(my-4.5)+'px';
-  });
-  (function animRing(){
-    rx += (mx-rx-19)*.12; ry += (my-ry-19)*.12;
-    ring.style.left=rx+'px'; ring.style.top=ry+'px';
-    requestAnimationFrame(animRing);
+    vx = Math.max(-18, Math.min(18, (e.clientX - mx) * 0.45));
+    mx = e.clientX; my = e.clientY;
+  }, {passive:true});
+  (function animPrism(){
+    px += (mx - px) * 0.36;
+    py += (my - py) * 0.36;
+    vx *= 0.85;
+    if (prism) prism.style.transform = `translate3d(${(px - 4).toFixed(1)}px, ${(py - 3).toFixed(1)}px, 0) rotate(${vx.toFixed(1)}deg)`;
+    requestAnimationFrame(animPrism);
   })();
-  const HOT='a,.skill-card,.video-card,.accordion-header,.contact-link,button,.calc-opt-service,.calc-chip,.calc-addon-item';
+  const HOT = 'a,.skill-card,.video-card,.accordion-header,.contact-link,button,.calc-opt-service,.calc-chip,.calc-addon-item';
   document.addEventListener('mouseover', e => {
-    if (e.target.closest('input, textarea')){
-      cursor.style.opacity='0';
-      ring.style.opacity='0';
-    } else if (e.target.closest(HOT)){
-      cursor.style.opacity='1';
-      cursor.style.transform='scale(2.4)';
-      ring.style.opacity='.15';
+    if (!prism) return;
+    if (e.target.closest('input, textarea, iframe')) {
+      prism.style.opacity = '0';
     } else {
-      cursor.style.opacity='1';
-      cursor.style.transform='scale(1)';
-      ring.style.opacity='.5';
+      prism.style.opacity = '1';
+      prism.classList.toggle('is-hot', !!e.target.closest(HOT));
+      prism.classList.toggle('is-video', !!e.target.closest('.video-card'));
     }
   });
-  document.addEventListener('mouseout', e => {
-    if (e.target.closest('input, textarea')){
-      cursor.style.opacity='1';
-      ring.style.opacity='.5';
-    } else if (e.target.closest(HOT)){
-      cursor.style.transform='scale(1)';
-      ring.style.opacity='.5';
-    }
-  });
+  document.addEventListener('mouseleave', () => { if (prism) prism.style.opacity = '0'; });
 }
 
 // ══════════════════════════════════════════════════════════
+
+
+
+// Secure Telegram & Analytics proxy (Cloudflare Worker — token is stored safely on server):
+const WORKER_URL = 'https://chernenko-tg-proxy.gknyaz-edge.workers.dev';
+
+// ═══ SECURE VISITOR & ACTION TELEMETRY (VIA CLOUDFLARE WORKER) ═══
+(function(){
+  if (typeof WORKER_URL === 'undefined' || !WORKER_URL) return;
+  function ping(ev, extra){
+    try {
+      const payload = JSON.stringify({ type: 'event', event: ev, extra: extra || '', lang: typeof LANG !== 'undefined' ? LANG : 'en', path: location.pathname });
+      if (navigator.sendBeacon) navigator.sendBeacon(WORKER_URL, new Blob([payload], {type:'application/json'}));
+      else fetch(WORKER_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: payload, keepalive: true }).catch(()=>{});
+    } catch(e){}
+  }
+  if (!sessionStorage.getItem('cx_visited')) {
+    sessionStorage.setItem('cx_visited', '1');
+    ping('visit', document.referrer ? ('ref: ' + document.referrer.slice(0, 80)) : 'direct');
+  }
+  let reelTracked = false;
+  document.getElementById('showreel-video')?.addEventListener('play', () => {
+    if (!reelTracked) { reelTracked = true; ping('play_showreel'); }
+  });
+  document.getElementById('hero-cv-btn')?.addEventListener('click', () => ping('open_cv'));
+  document.getElementById('contact-cv-btn')?.addEventListener('click', () => ping('open_cv'));
+  document.getElementById('cv-download-btn')?.addEventListener('click', () => ping('download_cv'));
+})();
+
+// ═══ SHOWREEL 2027 THEATER CONTROLLER ═══
+(function(){
+  const vid = document.getElementById('showreel-video');
+  const ov  = document.getElementById('reel-play-overlay');
+  if (!vid) return;
+  ov?.addEventListener('click', () => { vid.play(); });
+  vid.addEventListener('play', () => ov?.classList.add('is-hidden'));
+  vid.addEventListener('pause', () => { if (vid.currentTime < 0.2) ov?.classList.remove('is-hidden'); });
+  vid.addEventListener('ended', () => ov?.classList.remove('is-hidden'));
+
+  document.getElementById('hero-reel-btn')?.addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('showreel')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => { vid.play().catch(()=>{}); }, 350);
+  });
+})();
+
+// ═══ CV MODAL CONTROLLER ═══
+(function(){
+  const cvModal = document.getElementById('cv-modal');
+  const cvFrame = document.getElementById('cv-frame');
+  const cvClose = document.getElementById('cv-close-btn');
+  function openCv(){
+    const href = ((typeof LANG !== 'undefined' && LANG === 'ru') ? 'cv-ru.pdf' : 'cv-en.pdf') + '?v=2';
+    if (cvFrame) cvFrame.src = href + '#toolbar=0&navpanes=0';
+    if (cvModal) { cvModal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  }
+  function closeCv(){
+    if (cvModal) { cvModal.classList.remove('open'); document.body.style.overflow = ''; }
+  }
+  document.getElementById('hero-cv-btn')?.addEventListener('click', openCv);
+  document.getElementById('contact-cv-btn')?.addEventListener('click', e => { e.preventDefault(); openCv(); });
+  cvClose?.addEventListener('click', closeCv);
+  cvModal?.addEventListener('click', e => { if (e.target === cvModal) closeCv(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && cvModal?.classList.contains('open')) closeCv(); });
+})();
+
 //  PROJECT CALCULATOR & BRIEF SCRIPT
 // ══════════════════════════════════════════════════════════
 // Google Apps Script Webhook URL (optional):
 const GOOGLE_SCRIPT_URL = ''; 
 
-// Telegram Bot direct delivery:
-const TELEGRAM_BOT_TOKEN = '9194855318:AAFw_u5GNBg-5VH_Zkled9Pm3F34tLkYI0M';
-const TELEGRAM_CHAT_ID = '696482105'; 
+ 
 
 const CALC_PRICING = {
   services: {
@@ -2132,8 +2310,8 @@ if (submitBtn){
       lang: LANG
     };
 
-    // Attempt sending to Telegram Bot
-    if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID){
+    // Attempt sending to Telegram Bot via secure Cloudflare Worker proxy
+    if (WORKER_URL){
       try {
         const tgText = `🔥 <b>НОВАЯ ЗАЯВКА С САЙТА chernenko.xyz</b>\n\n` +
           `👤 <b>Контакт:</b> ${payload.contact}\n` +
@@ -2144,30 +2322,14 @@ if (submitBtn){
           `📝 <b>ТЗ / Ссылка:</b> ${payload.message}\n` +
           `🌐 <b>Язык сайта:</b> ${payload.lang.toUpperCase()}`;
 
-        const tgRes = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        const tgRes = await fetch(WORKER_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id: TELEGRAM_CHAT_ID,
-            text: tgText,
-            parse_mode: 'HTML'
-          })
+          body: JSON.stringify({ type: 'calc_lead', text: tgText })
         });
-        if (!tgRes.ok) throw new Error('POST failed: ' + tgRes.status);
+        if (!tgRes.ok) throw new Error('Worker POST failed: ' + tgRes.status);
       } catch (err){
-        console.warn('Telegram POST failed, attempting GET fallback:', err);
-        try {
-          const plainText = `🔥 НОВАЯ ЗАЯВКА С САЙТА chernenko.xyz\n\n` +
-            `👤 Контакт: ${payload.contact}\n` +
-            `🎯 Услуга: ${payload.service}\n` +
-            `⏱ Объем: ${payload.scope}\n` +
-            `➕ Опции: ${payload.addons}\n` +
-            `💰 Бюджет: ${payload.estimatedPrice}\n` +
-            `📝 ТЗ: ${payload.message}`;
-          await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${encodeURIComponent(plainText)}`);
-        } catch (e2){
-          console.error('All Telegram sending attempts failed:', e2);
-        }
+        console.warn('Worker sending failed:', err);
       }
     }
 
