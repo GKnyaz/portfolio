@@ -2402,20 +2402,27 @@ if (submitBtn){
     // Attempt sending to Telegram Bot via secure Cloudflare Worker proxy
     if (WORKER_URL){
       try {
+        const escHtml = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
         const tgText = `🔥 <b>НОВАЯ ЗАЯВКА С САЙТА chernenko.xyz</b>\n\n` +
-          `👤 <b>Контакт:</b> ${payload.contact}\n` +
-          `🎯 <b>Услуга:</b> ${payload.service}\n` +
-          `⏱ <b>Объем:</b> ${payload.scope}\n` +
-          `➕ <b>Опции:</b> ${payload.addons}\n` +
-          `💰 <b>Бюджет:</b> ${payload.estimatedPrice}\n` +
-          `📝 <b>ТЗ / Ссылка:</b> ${payload.message}\n` +
+          `👤 <b>Контакт:</b> ${escHtml(payload.contact)}\n` +
+          `🎯 <b>Услуга:</b> ${escHtml(payload.service)}\n` +
+          `⏱ <b>Объем:</b> ${escHtml(payload.scope)}\n` +
+          `➕ <b>Опции:</b> ${escHtml(payload.addons)}\n` +
+          `💰 <b>Бюджет:</b> ${escHtml(payload.estimatedPrice)}\n` +
+          `📝 <b>ТЗ / Ссылка:</b> ${escHtml(payload.message)}\n` +
           `🌐 <b>Язык сайта:</b> ${payload.lang.toUpperCase()}`;
 
         const tgRes = await fetch(WORKER_URL, {
           method: 'POST',
           mode: 'cors',
           headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-          body: JSON.stringify({ type: 'calc_lead', text: tgText })
+          body: JSON.stringify({
+            type: 'calc_lead',
+            text: tgText,
+            contact: payload.contact,
+            service: payload.service,
+            lang: payload.lang
+          })
         });
         if (!tgRes.ok) throw new Error('Worker POST failed: ' + tgRes.status);
       } catch (err){
