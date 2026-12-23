@@ -68,12 +68,13 @@
   --r:20px;
   --shadow:0 10px 26px rgba(0,0,0,.5),0 30px 60px rgba(0,0,0,.42);
 }
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip;max-width:100%}
 body{
   background:var(--bg);
   color:var(--ink);
   font-family:'Space Mono',monospace;
-  overflow-x:hidden;
+  overflow-x:clip;
+  max-width:100%;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
@@ -1015,11 +1016,85 @@ footer a:hover{color:var(--a2)}
 .works-nav-btn.prev{left:-23px}
 .works-nav-btn.next{right:-23px}
 @media(max-width:768px){
-  #ai-folder-0 .carousel-wrap{padding:26px 12px 14px!important}
-  .works-h-track{grid-auto-columns:148px;gap:10px}
+  section{padding:4.2rem 5vw}
+  #showreel{padding:3.4rem 5vw 2.2rem}
+  #ai-folder-0 .carousel-wrap{padding:22px 10px 12px!important}
+  .works-h-track{
+    grid-template-rows:repeat(2,206px);
+    grid-auto-columns:118px;
+    gap:8px;
+    scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;
+  }
+  .works-h-track .video-card{height:206px!important;border-radius:10px;scroll-snap-align:start}
+  .works-h-track .vc-thumb{height:100%!important;padding-bottom:0!important}
+  .works-h-track .vc-play{width:28px!important;height:28px!important;border-width:1.2px}
+  .works-h-track .vc-play svg{width:11px;height:11px;margin-left:2px}
+  .works-h-track .vc-overlay{padding:.45rem!important}
+  .works-h-track .vc-tag{font-size:6px;letter-spacing:.12em}
+  .works-h-track .vc-name{font-size:8px}
+  .works-calc-bar{top:-17px;padding:.28rem;gap:0}
   .works-calc-txt{display:none}
-  .works-nav-btn.prev{left:-12px}
-  .works-nav-btn.next{right:-12px}
+  .works-calc-btn{padding:.44rem .95rem;font-size:9.5px;letter-spacing:.08em}
+  .works-nav-btn{width:34px;height:34px}
+  .works-nav-btn svg{width:14px;height:14px}
+  .works-nav-btn.prev{left:-10px}
+  .works-nav-btn.next{right:-10px}
+}
+@media(max-width:640px){
+  /* Sleek compact navbar */
+  nav{margin:.5rem 3vw;padding:.42rem .55rem .42rem .9rem;width:calc(100% - 6vw);gap:.5rem}
+  nav.shrunk{padding:.34rem .55rem .34rem .9rem}
+  .nav-logo{font-size:12.5px}
+  .nav-right{gap:.45rem}
+  .nav-calc-pill{padding:.34rem .72rem;font-size:9px;letter-spacing:.08em;gap:.3rem}
+  #lang{padding:2px}
+  #lang .thumb{top:2px;left:2px;height:calc(100% - 4px);width:calc(50% - 2px)}
+  #lang button{font-size:9.5px;padding:.28rem .64rem;letter-spacing:.08em}
+
+  /* Balanced, non-bulky mobile hero */
+  #hero{min-height:auto;padding:5.8rem 5vw 2.8rem}
+  .hero-label{font-size:9px;letter-spacing:.16em;margin-bottom:1rem;gap:.5rem}
+  .hero-label::before{width:16px}
+  .hero-name{font-size:clamp(32px,10.6vw,46px);line-height:.95}
+  .hero-role{font-size:12px;line-height:1.52;margin-top:1rem}
+  .hero-badges{gap:.38rem;margin-top:1.1rem;max-width:74%}
+  .hero-badge{font-size:8px;letter-spacing:.1em;padding:.34rem .68rem}
+  .hero-actions{margin-top:1.35rem;gap:.45rem;max-width:68%}
+  .hero-actions .hero-cta{padding:.68rem 1.15rem;font-size:9.5px;letter-spacing:.11em;gap:.45rem}
+  .hero-cv{padding:.6rem .88rem;font-size:9.5px;letter-spacing:.1em;gap:.38rem}
+  .pdf-ico{width:13px;height:13px}
+  .hero-avatar{right:-5vw;bottom:.8rem;height:12.6rem;max-height:28svh;opacity:.92}
+  .scroll-hint{display:none}
+
+  /* Compact Showreel theater */
+  .reel-head{margin-bottom:1rem}
+  .reel-title{font-size:1.7rem}
+  .reel-theater{border-radius:16px}
+  .reel-play-btn{width:56px;height:56px}
+  .reel-play-btn svg{width:20px;height:20px;margin-left:3px}
+  .reel-play-cap{font-size:9px;letter-spacing:.12em;padding:4px 10px}
+  .reel-wm{top:8px;right:10px;font-size:8px}
+
+  /* Compact Works header on 1 row */
+  .works-header{flex-wrap:nowrap;align-items:center;gap:.6rem;margin-bottom:1.75rem}
+  .works-title{font-size:clamp(24px,7.6vw,34px)}
+  #works-toggle-top{padding:.44rem .82rem!important;font-size:9.5px!important;letter-spacing:.08em;white-space:nowrap;flex-shrink:0}
+
+  /* Compact About / Contact / CV */
+  .section-label{font-size:9px;letter-spacing:.22em;margin-bottom:1.35rem}
+  h2{font-size:clamp(24px,7.5vw,36px)}
+  .about-text{font-size:12.5px;line-height:1.78;margin-top:1.1rem}
+  .contact-title{font-size:clamp(26px,8vw,40px);margin-bottom:1.4rem}
+  .contact-links{gap:.5rem;margin-top:1.35rem}
+  .contact-link{padding:.62rem 1.1rem;font-size:10px;letter-spacing:.12em}
+  .cta-wrap{margin-top:1.2rem;gap:.65rem}
+  .cta-main{padding:.82rem 1.55rem;font-size:10px;letter-spacing:.12em}
+  .cv-card{padding:1.25rem 1rem!important;border-radius:18px!important}
+  .cv-head{gap:.65rem;margin-bottom:.85rem}
+  .cv-dl{padding:.52rem 1rem;font-size:10px}
+  .cv-frame-wrap{height:62vh;min-height:360px}
+  footer{padding:1.4rem 5vw;font-size:9.5px;gap:.5rem}
 }
 </style>
 </head>
@@ -1124,7 +1199,7 @@ footer a:hover{color:var(--a2)}
     <h2 class="reel-title"><span class="fill-a2">SHOWREEL</span> <span class="irid">2027</span></h2>
   </div>
   <div class="reel-theater reveal">
-    <video id="showreel-video" src="showreel-2027.mp4" poster="showreel-poster.jpg" controls controlsList="nodownload noremoteplayback" disablePictureInPicture oncontextmenu="return false" playsinline preload="metadata"></video>
+    <video id="showreel-video" src="showreel-2027.mp4" poster="showreel-poster.jpg" controlsList="nodownload noremoteplayback" disablePictureInPicture oncontextmenu="return false" playsinline preload="metadata"></video>
     <div class="reel-wm" aria-hidden="true">CHERNENKO.XYZ</div>
     <div class="reel-overlay" id="reel-play-overlay">
       <div class="reel-play-btn">
@@ -2029,16 +2104,26 @@ const WORKER_URL = 'https://chernenko-tg-proxy.gknyaz-edge.workers.dev';
 // ═══ SECURE VISITOR & ACTION TELEMETRY (VIA CLOUDFLARE WORKER) ═══
 (function(){
   if (typeof WORKER_URL === 'undefined' || !WORKER_URL) return;
-  function ping(ev, extra){
+  function ping(ev, extra, onOk){
     try {
       const payload = JSON.stringify({ type: 'event', event: ev, extra: extra || '', lang: typeof LANG !== 'undefined' ? LANG : 'en', path: location.pathname });
-      if (navigator.sendBeacon) navigator.sendBeacon(WORKER_URL, new Blob([payload], {type:'application/json'}));
-      else fetch(WORKER_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: payload, keepalive: true }).catch(()=>{});
+      fetch(WORKER_URL, {
+        method: 'POST',
+        mode: 'cors',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: payload,
+        keepalive: true
+      }).then(r => { if (r && r.ok && onOk) onOk(); }).catch(() => {
+        try {
+          if (navigator.sendBeacon) navigator.sendBeacon(WORKER_URL, new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
+        } catch(_){}
+      });
     } catch(e){}
   }
   if (!sessionStorage.getItem('cx_visited')) {
-    sessionStorage.setItem('cx_visited', '1');
-    ping('visit', document.referrer ? ('ref: ' + document.referrer.slice(0, 80)) : 'direct');
+    ping('visit', document.referrer ? ('ref: ' + document.referrer.slice(0, 80)) : 'direct', () => {
+      try { sessionStorage.setItem('cx_visited', '1'); } catch(_){}
+    });
   }
   let reelTracked = false;
   document.getElementById('showreel-video')?.addEventListener('play', () => {
@@ -2054,15 +2139,19 @@ const WORKER_URL = 'https://chernenko-tg-proxy.gknyaz-edge.workers.dev';
   const vid = document.getElementById('showreel-video');
   const ov  = document.getElementById('reel-play-overlay');
   if (!vid) return;
-  ov?.addEventListener('click', () => { vid.play(); });
-  vid.addEventListener('play', () => ov?.classList.add('is-hidden'));
-  vid.addEventListener('pause', () => { if (vid.currentTime < 0.2) ov?.classList.remove('is-hidden'); });
-  vid.addEventListener('ended', () => ov?.classList.remove('is-hidden'));
+  function startReel(){
+    vid.controls = true;
+    vid.play().catch(()=>{});
+  }
+  ov?.addEventListener('click', startReel);
+  vid.addEventListener('play', () => { vid.controls = true; ov?.classList.add('is-hidden'); });
+  vid.addEventListener('pause', () => { if (vid.currentTime < 0.2) { vid.controls = false; ov?.classList.remove('is-hidden'); } });
+  vid.addEventListener('ended', () => { vid.controls = false; ov?.classList.remove('is-hidden'); });
 
   document.getElementById('hero-reel-btn')?.addEventListener('click', e => {
     e.preventDefault();
     document.getElementById('showreel')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(() => { vid.play().catch(()=>{}); }, 350);
+    setTimeout(startReel, 350);
   });
 })();
 
@@ -2324,7 +2413,8 @@ if (submitBtn){
 
         const tgRes = await fetch(WORKER_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          mode: 'cors',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
           body: JSON.stringify({ type: 'calc_lead', text: tgText })
         });
         if (!tgRes.ok) throw new Error('Worker POST failed: ' + tgRes.status);
