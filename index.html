@@ -843,6 +843,19 @@ footer a:hover{color:var(--a2)}
   border-color:var(--a3);color:#fff;
   box-shadow:0 0 18px rgba(162,89,255,0.28);font-weight:700;
 }
+.calc-chip.calc-chip-wide{
+  grid-column:1 / -1;
+  border-style:dashed;
+  border-color:rgba(0,245,200,0.28);
+  color:#aefcf0;
+}
+.calc-chip.calc-chip-wide.active{
+  border-style:solid;
+  border-color:var(--a2);
+  background:linear-gradient(135deg,rgba(0,245,200,0.2),rgba(162,89,255,0.18));
+  box-shadow:0 0 18px rgba(0,245,200,0.24);
+  color:#fff;
+}
 
 /* Checkboxes for addons */
 .calc-addons-list{
@@ -1365,6 +1378,7 @@ footer a:hover{color:var(--a2)}
           <div class="calc-chip" data-scope="30_60s" data-i18n="calc.scope.30s">30–60s Promo</div>
           <div class="calc-chip" data-scope="pack3" data-i18n="calc.scope.pack3">Pack of 3 Variations</div>
           <div class="calc-chip" data-scope="pack5" data-i18n="calc.scope.pack5">Pack of 5 Variations</div>
+          <div class="calc-chip calc-chip-wide" data-scope="custom" data-i18n="calc.scope.custom">✦ Custom Scope (Individual Quote)</div>
         </div>
       </div>
 
@@ -1409,7 +1423,7 @@ footer a:hover{color:var(--a2)}
       <div class="calc-section">
         <span class="calc-label" data-i18n="calc.contact_label">4. Your Contacts &amp; Task Brief</span>
         <div class="calc-inputs">
-          <input type="text" id="calc-contact" class="calc-input" placeholder="Telegram (@username) or Email *" data-i18n-placeholder="calc.ph_contact" autocomplete="off" required>
+          <input type="text" id="calc-contact" class="calc-input" placeholder="Telegram (@username), WhatsApp or Email *" data-i18n-placeholder="calc.ph_contact" autocomplete="off" required>
           <textarea id="calc-message" class="calc-textarea" placeholder="Brief details, deadline or reference links..." data-i18n-placeholder="calc.ph_msg"></textarea>
         </div>
       </div>
@@ -1417,7 +1431,7 @@ footer a:hover{color:var(--a2)}
       <button type="button" id="calc-submit-btn" class="calc-submit-btn">
         <span id="calc-submit-text" data-i18n="calc.submit">Send Request →</span>
       </button>
-      <div id="calc-error-msg" class="calc-error" data-i18n="calc.val_err">Please provide your Telegram or Email so I can reach you.</div>
+      <div id="calc-error-msg" class="calc-error" data-i18n="calc.val_err">Please provide your Telegram, WhatsApp or Email so I can reach you.</div>
     </div>
 
     <!-- Success View -->
@@ -1650,21 +1664,23 @@ const I18N = {
     'calc.scope.30s':'30–60s Promo',
     'calc.scope.pack3':'Pack of 3 Variations',
     'calc.scope.pack5':'Pack of 5 Variations',
+    'calc.scope.custom':'✦ Custom Scope (Individual Quote)',
     'calc.addons':'3. Add-on Options',
     'calc.opt.voice':'AI Voiceover (ElevenLabs) + SFX',
     'calc.opt.script':'Scriptwriting & Storyboard',
     'calc.opt.express':'Express Delivery (< 48 hours)',
     'calc.est_label':'ESTIMATED BUDGET',
+    'calc.est_custom':'Custom Quote',
     'calc.est_note':'*Preliminary estimate. Final quote confirmed after script review.',
     'calc.contact_label':'4. Your Contacts & Task Brief',
-    'calc.ph_contact':'Telegram (@username) or Email *',
+    'calc.ph_contact':'Telegram (@username), WhatsApp or Email *',
     'calc.ph_msg':'Brief details, deadline or reference links...',
     'calc.submit':'Send Request →',
     'calc.sending':'Sending...',
     'calc.success_title':'Request Received!',
     'calc.success_desc':'Thank you! I have received your request and calculated parameters. I will review your task and get in touch within 2–4 hours.',
     'calc.success_close':'Close',
-    'calc.val_err':'Please provide your Telegram or Email so I can reach you.',
+    'calc.val_err':'Please provide your Telegram, WhatsApp or Email so I can reach you.',
     'vl.open_drive':'Open in Drive',
     'vl.fallback_hint':'Video not playing on your phone?',
     'vl.fallback_btn':'Watch in Google Drive ↗',
@@ -1716,21 +1732,23 @@ const I18N = {
     'calc.scope.30s':'30–60 сек (Промо)',
     'calc.scope.pack3':'Пакет 3 вариации (A/B)',
     'calc.scope.pack5':'Пакет 5 вариаций',
+    'calc.scope.custom':'✦ Свой вариант (Индивидуальный расчёт)',
     'calc.addons':'3. Дополнительные опции',
     'calc.opt.voice':'AI-диктор (ElevenLabs) + саунд-дизайн (SFX)',
     'calc.opt.script':'Написание сценария и раскадровка',
     'calc.opt.express':'Срочный дедлайн (< 48 часов)',
     'calc.est_label':'ОРИЕНТИРОВОЧНЫЙ БЮДЖЕТ',
+    'calc.est_custom':'Индивидуально',
     'calc.est_note':'*Предварительный расчёт. Точная сумма согласуется после ознакомления с ТЗ.',
     'calc.contact_label':'4. Ваши контакты и задача',
-    'calc.ph_contact':'Telegram (@username) или Email *',
+    'calc.ph_contact':'Telegram (@username), WhatsApp или Email *',
     'calc.ph_msg':'Пара слов о задаче, дедлайн или ссылки на референсы...',
     'calc.submit':'Отправить заявку →',
     'calc.sending':'Отправка...',
     'calc.success_title':'Заявка принята!',
     'calc.success_desc':'Спасибо! Я получил вашу заявку с параметрами расчёта. Ознакомлюсь с задачей и свяжусь с вами в течение 2–4 часов.',
     'calc.success_close':'Закрыть',
-    'calc.val_err':'Пожалуйста, укажите ваш Telegram или Email для связи.',
+    'calc.val_err':'Пожалуйста, укажите Telegram, WhatsApp или Email для связи.',
     'vl.open_drive':'В Google Диск',
     'vl.fallback_hint':'Видео не запускается на телефоне?',
     'vl.fallback_btn':'Смотреть в Google Диск ↗',
@@ -2101,6 +2119,34 @@ if (window.matchMedia('(hover:hover)').matches){
 // Secure Telegram & Analytics proxy (Cloudflare Worker — token is stored safely on server):
 const WORKER_URL = 'https://chernenko-tg-proxy.gknyaz-edge.workers.dev';
 
+// ═══ UTM & AD ATTRIBUTION CAPTURE ═══
+const CX_UTM = (function(){
+  try {
+    const qs = new URLSearchParams(location.search);
+    const keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'];
+    const found = {};
+    keys.forEach(k => { const v = qs.get(k); if (v) found[k] = v.slice(0, 80); });
+    if (Object.keys(found).length) {
+      sessionStorage.setItem('cx_utm', JSON.stringify(found));
+      return found;
+    }
+    const saved = sessionStorage.getItem('cx_utm');
+    return saved ? JSON.parse(saved) : {};
+  } catch(e){ return {}; }
+})();
+function getUtmLabel(){
+  const parts = [];
+  if (CX_UTM.utm_source) parts.push(CX_UTM.utm_source);
+  if (CX_UTM.utm_medium) parts.push(CX_UTM.utm_medium);
+  if (CX_UTM.utm_campaign) parts.push(CX_UTM.utm_campaign);
+  if (CX_UTM.utm_content) parts.push(CX_UTM.utm_content);
+  if (CX_UTM.utm_term) parts.push(CX_UTM.utm_term);
+  let label = parts.join(' / ');
+  if (CX_UTM.gclid) label += (label ? ' ' : '') + '[Google/YT]';
+  if (CX_UTM.fbclid) label += (label ? ' ' : '') + '[Meta]';
+  return label;
+}
+
 // ═══ SECURE VISITOR & ACTION TELEMETRY (VIA CLOUDFLARE WORKER) ═══
 (function(){
   if (typeof WORKER_URL === 'undefined' || !WORKER_URL) return;
@@ -2121,7 +2167,10 @@ const WORKER_URL = 'https://chernenko-tg-proxy.gknyaz-edge.workers.dev';
     } catch(e){}
   }
   if (!sessionStorage.getItem('cx_visited')) {
-    ping('visit', document.referrer ? ('ref: ' + document.referrer.slice(0, 80)) : 'direct', () => {
+    const utm = getUtmLabel();
+    const ref = document.referrer ? ('ref: ' + document.referrer.slice(0, 80)) : 'direct';
+    const visitExtra = utm ? ('UTM: ' + utm + (document.referrer ? ' · ' + ref : '')) : ref;
+    ping('visit', visitExtra, () => {
       try { sessionStorage.setItem('cx_visited', '1'); } catch(_){}
     });
   }
@@ -2193,7 +2242,8 @@ const CALC_PRICING = {
     '15s':    { mult: 1.0,  titleEn: '15s Short / Reel', titleRu: '15 сек (Shorts / Reels)' },
     '30_60s': { mult: 1.35, titleEn: '30–60s Promo', titleRu: '30–60 сек (Промо)' },
     'pack3':  { mult: 1.6,  titleEn: 'Pack of 3 Variations', titleRu: 'Пакет 3 вариации' },
-    'pack5':  { mult: 2.1,  titleEn: 'Pack of 5 Variations', titleRu: 'Пакет 5 вариаций' }
+    'pack5':  { mult: 2.1,  titleEn: 'Pack of 5 Variations', titleRu: 'Пакет 5 вариаций' },
+    'custom': { custom: true, mult: 0, titleEn: 'Custom Scope', titleRu: 'Свой вариант (индивидуально)' }
   },
   addons: {
     voiceover: { min: 20, max: 30, titleEn: 'AI Voiceover + SFX', titleRu: 'AI-диктор + SFX' },
@@ -2324,6 +2374,16 @@ function updateCalculation(){
   const scp = CALC_PRICING.scopes[currentScope];
   if (!srv || !scp) return;
 
+  if (scp.custom){
+    calculatedMin = 0;
+    calculatedMax = 0;
+    if (estimateVal){
+      estimateVal.textContent = t('calc.est_custom');
+      estimateVal.style.fontSize = 'clamp(16px,2.2vw,20px)';
+    }
+    return;
+  }
+
   let min = srv.min * scp.mult;
   let max = srv.max * scp.mult;
 
@@ -2344,7 +2404,10 @@ function updateCalculation(){
   calculatedMin = Math.round(min / 10) * 10;
   calculatedMax = Math.round(max / 10) * 10;
 
-  if (estimateVal) estimateVal.textContent = `$${calculatedMin} – $${calculatedMax}`;
+  if (estimateVal){
+    estimateVal.style.fontSize = '';
+    estimateVal.textContent = `$${calculatedMin} – $${calculatedMax}`;
+  }
 }
 
 function updateCalcTexts(){
@@ -2388,14 +2451,20 @@ if (submitBtn){
       return LANG === 'ru' ? CALC_PRICING.addons[a].titleRu : CALC_PRICING.addons[a].titleEn;
     });
 
+    const priceLabel = scp.custom
+      ? (LANG === 'ru' ? 'Индивидуальный расчёт' : 'Custom Quote')
+      : `$${calculatedMin} – $${calculatedMax}`;
+    const utmLabel = typeof getUtmLabel === 'function' ? getUtmLabel() : '';
+
     const payload = {
       timestamp: new Date().toISOString(),
       contact: contact,
       service: srvTitle,
       scope: scpTitle,
       addons: addonsList.join('; ') || 'None',
-      estimatedPrice: `$${calculatedMin} – $${calculatedMax}`,
+      estimatedPrice: priceLabel,
       message: (messageInput ? messageInput.value.trim() : '') || 'No additional comment',
+      utm: utmLabel,
       lang: LANG
     };
 
@@ -2403,6 +2472,7 @@ if (submitBtn){
     if (WORKER_URL){
       try {
         const escHtml = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        const utmLine = utmLabel ? `\n📣 <b>Источник (UTM):</b> ${escHtml(utmLabel)}` : '';
         const tgText = `🔥 <b>НОВАЯ ЗАЯВКА С САЙТА chernenko.xyz</b>\n\n` +
           `👤 <b>Контакт:</b> ${escHtml(payload.contact)}\n` +
           `🎯 <b>Услуга:</b> ${escHtml(payload.service)}\n` +
@@ -2410,7 +2480,7 @@ if (submitBtn){
           `➕ <b>Опции:</b> ${escHtml(payload.addons)}\n` +
           `💰 <b>Бюджет:</b> ${escHtml(payload.estimatedPrice)}\n` +
           `📝 <b>ТЗ / Ссылка:</b> ${escHtml(payload.message)}\n` +
-          `🌐 <b>Язык сайта:</b> ${payload.lang.toUpperCase()}`;
+          `🌐 <b>Язык сайта:</b> ${payload.lang.toUpperCase()}${utmLine}`;
 
         const tgRes = await fetch(WORKER_URL, {
           method: 'POST',
@@ -2457,7 +2527,7 @@ if (submitBtn){
     if (submitText) submitText.textContent = t('calc.submit');
 
     // Show Success State
-    if (summaryBadge) summaryBadge.textContent = `${srvTitle} · ${scpTitle} · ~$${calculatedMin} – $${calculatedMax}`;
+    if (summaryBadge) summaryBadge.textContent = `${srvTitle} · ${scpTitle} · ${scp.custom ? priceLabel : '~' + priceLabel}`;
     if (formView) formView.style.display = 'none';
     if (successView) successView.style.display = 'block';
   });
